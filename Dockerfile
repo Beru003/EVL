@@ -1,7 +1,7 @@
 FROM dunglas/frankenphp:1-php8.4-bookworm AS php-base
 
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
-    && install-php-extensions pdo_pgsql
+    && install-php-extensions pdo_pgsql zip
 
 COPY docker/php.ini /usr/local/etc/php/conf.d/99-evl-uploads.ini
 
