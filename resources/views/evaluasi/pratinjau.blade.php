@@ -27,11 +27,21 @@
                 <small>{{ strtoupper($upload['extension']) }}</small>
             </h2>
             @if ($upload['extension'] === 'pdf')
-                <iframe
-                    class="pdf-preview"
-                    src="{{ route('unggah.berkas') }}"
-                    title="Pratinjau {{ $upload['original_name'] }}"
-                ></iframe>
+                <div
+                    class="document-preview pdf-preview"
+                    id="pdf-preview"
+                    data-file-url="{{ route('unggah.berkas') }}"
+                    aria-label="Pratinjau PDF {{ $upload['original_name'] }}"
+                >
+                    <div class="document-preview-toolbar" aria-label="Navigasi halaman PDF">
+                        <button class="button secondary" type="button" data-page-previous disabled aria-label="Halaman sebelumnya">←</button>
+                        <span data-page-position aria-live="polite">Memuat pratinjau…</span>
+                        <button class="button secondary" type="button" data-page-next disabled aria-label="Halaman berikutnya">→</button>
+                    </div>
+                    <div class="document-preview-stage" data-page-stage aria-live="polite">
+                        <p>Memuat pratinjau PDF…</p>
+                    </div>
+                </div>
             @else
                 <div
                     class="ppt-preview"
@@ -39,16 +49,13 @@
                     data-file-url="{{ route('unggah.berkas') }}"
                     aria-label="Pratinjau salindia {{ $upload['original_name'] }}"
                 >
-                    <div class="ppt-preview-toolbar" aria-label="Navigasi salindia">
+                    <div class="document-preview-toolbar" aria-label="Navigasi salindia">
                         <button class="button secondary" type="button" data-slide-previous disabled aria-label="Salindia sebelumnya">←</button>
                         <span data-slide-position aria-live="polite">Memuat pratinjau…</span>
                         <button class="button secondary" type="button" data-slide-next disabled aria-label="Salindia berikutnya">→</button>
                     </div>
-                    <div class="ppt-preview-stage" data-slide-stage aria-live="polite">
+                    <div class="document-preview-stage ppt-preview-stage" data-slide-stage aria-live="polite">
                         <p>Memuat pratinjau presentasi…</p>
-                    </div>
-                    <div class="ppt-preview-actions">
-                        <a class="button secondary" href="{{ route('unggah.berkas') }}">Unduh dokumen asli</a>
                     </div>
                 </div>
             @endif
@@ -74,12 +81,10 @@
                             </dd>
                         </div>
                     @endforeach
-                    @if ($upload['extension'] !== 'pdf')
-                        <div>
-                            <dt>Jumlah salindia</dt>
-                            <dd data-slide-count>Memuat…</dd>
-                        </div>
-                    @endif
+                    <div>
+                        <dt>{{ $upload['extension'] === 'pdf' ? 'Jumlah halaman' : 'Jumlah salindia' }}</dt>
+                        <dd data-slide-count>Memuat…</dd>
+                    </div>
                 </dl>
                 <div class="pratinjau-status">
                     <strong>Siap untuk dievaluasi</strong>

@@ -1,5 +1,101 @@
 import './bootstrap';
 
+const setupDocumentNavigation = ({ count, label, position, previous, next, render }) => {
+    let current = 1;
+    const update = async () => {
+        await render(current);
+        position.textContent = `${label} ${current} dari ${count}`;
+        previous.disabled = current === 1;
+        next.disabled = current === count;
+    };
+
+    previous.addEventListener('click', () => {
+        if (current > 1) {
+            current -= 1;
+            update();
+        }
+    });
+    next.addEventListener('click', () => {
+        if (current < count) {
+            current += 1;
+            update();
+        }
+    });
+
+    return update;
+};
+
+const pdfPreview = document.querySelector('#pdf-preview');
+
+if (pdfPreview) {
+    const stage = pdfPreview.querySelector('[data-page-stage]');
+    const position = pdfPreview.querySelector('[data-page-position]');
+    const previous = pdfPreview.querySelector('[data-page-previous]');
+    const next = pdfPreview.querySelector('[data-page-next]');
+    const pageCount = document.querySelector('[data-slide-count]');
+
+    (async () => {
+        try {
+            const response = await fetch(pdfPreview.dataset.fileUrl, {
+                credentials: 'same-origin',
+                headers: { Accept: 'application/pdf' },
+            });
+
+            if (!response.ok) {
+                throw new Error('Dokumen tidak dapat dimuat untuk pratinjau.');
+            }
+
+            const pdfBytes = new Uint8Array(await response.arrayBuffer());
+            const pdfjs = await import('pdfjs-dist');
+            const worker = await import('pdfjs-dist/build/pdf.worker.min.mjs?url');
+            pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
+            const pdf = await pdfjs.getDocument({ data: pdfBytes }).promise;
+
+            if (pageCount) pageCount.textContent = String(pdf.numPages);
+
+            const renderPage = async (pageNumber) => {
+                const page = await pdf.getPage(pageNumber);
+                const baseViewport = page.getViewport({ scale: 1 });
+                const scale = Math.min(2, (stage.clientWidth - 32) / baseViewport.width);
+                const viewport = page.getViewport({ scale });
+                const pixelRatio = Math.min(
+                    window.devicePixelRatio || 1,
+                    4096 / Math.max(viewport.width, viewport.height),
+                );
+                const canvas = document.createElement('canvas');
+                canvas.className = 'pdf-preview-canvas';
+                canvas.setAttribute('aria-label', `Halaman ${pageNumber} dari ${pdf.numPages}`);
+                canvas.width = Math.floor(viewport.width * pixelRatio);
+                canvas.height = Math.floor(viewport.height * pixelRatio);
+                canvas.style.width = `${viewport.width}px`;
+                canvas.style.height = `${viewport.height}px`;
+                await page.render({
+                    canvasContext: canvas.getContext('2d'),
+                    viewport: page.getViewport({ scale: scale * pixelRatio }),
+                }).promise;
+                stage.replaceChildren(canvas);
+            };
+
+            setupDocumentNavigation({
+                count: pdf.numPages,
+                label: 'Halaman',
+                position,
+                previous,
+                next,
+                render: renderPage,
+            })();
+        } catch (error) {
+            console.error('Gagal memuat pratinjau PDF:', error);
+            stage.replaceChildren(Object.assign(document.createElement('p'), {
+                className: 'ppt-preview-error',
+                textContent: error instanceof Error ? error.message : 'Pratinjau PDF gagal dimuat.',
+            }));
+            position.textContent = 'Pratinjau tidak tersedia';
+            if (pageCount) pageCount.textContent = 'Tidak tersedia';
+        }
+    })();
+}
+
 const pptPreview = document.querySelector('#ppt-preview');
 
 if (pptPreview) {
@@ -37,29 +133,20 @@ if (pptPreview) {
                 throw new Error('Tidak ada salindia yang dapat ditampilkan dari dokumen ini.');
             }
 
-            let currentSlide = 0;
-            const render = () => {
-                stage.innerHTML = renderSlideToSvg(presentation, slides[currentSlide]);
-                position.textContent = `Salindia ${currentSlide + 1} dari ${slides.length}`;
-                if (slideCount) slideCount.textContent = String(slides.length);
-                previous.disabled = currentSlide === 0;
-                next.disabled = currentSlide === slides.length - 1;
+            if (slideCount) slideCount.textContent = String(slides.length);
+            const renderSlide = (slideNumber) => {
+                stage.innerHTML = renderSlideToSvg(presentation, slides[slideNumber - 1]);
             };
 
-            previous.addEventListener('click', () => {
-                if (currentSlide > 0) {
-                    currentSlide -= 1;
-                    render();
-                }
+            const update = setupDocumentNavigation({
+                count: slides.length,
+                label: 'Salindia',
+                position,
+                previous,
+                next,
+                render: renderSlide,
             });
-            next.addEventListener('click', () => {
-                if (currentSlide < slides.length - 1) {
-                    currentSlide += 1;
-                    render();
-                }
-            });
-
-            render();
+            await update();
         } catch (error) {
             console.error('Gagal memuat pratinjau presentasi:', error);
             showError(error instanceof Error ? error.message : 'Pratinjau gagal dimuat. Silakan unduh dokumen.');

@@ -74,19 +74,10 @@
 }
 
 .pdf-preview {
-    display: block;
-    width: 100%;
-    min-height: 68vh;
-    border: 0;
-    background: #1a0000;
-}
-
-.ppt-preview {
     padding: 14px;
 }
 
-.ppt-preview-toolbar,
-.ppt-preview-actions {
+.document-preview-toolbar {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -94,12 +85,12 @@
     padding: 4px 0 14px;
 }
 
-.ppt-preview-toolbar [disabled] {
+.document-preview-toolbar [disabled] {
     cursor: not-allowed;
     opacity: .45;
 }
 
-.ppt-preview-stage {
+.document-preview-stage {
     display: grid;
     min-height: 60vh;
     place-items: center;
@@ -108,6 +99,17 @@
     border-radius: 12px;
     background: #170909;
     padding: 16px;
+}
+
+.pdf-preview-canvas {
+    display: block;
+    max-width: 100%;
+    height: auto !important;
+    background: #fff;
+}
+
+.ppt-preview {
+    padding: 14px;
 }
 
 .ppt-preview-stage svg {
@@ -125,10 +127,6 @@
 
 .ppt-preview-stage .ppt-preview-error {
     color: #ff827a;
-}
-
-.ppt-preview-actions {
-    padding: 14px 0 0;
 }
 
 .pratinjau-page .slide h3 {
