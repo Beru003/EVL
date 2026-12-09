@@ -1,1 +1,89 @@
 import './bootstrap';
+
+const uploadForm = document.querySelector('#form-unggah');
+
+if (uploadForm) {
+    const fileInput = uploadForm.querySelector('#input-berkas');
+    const dropZone = uploadForm.querySelector('#drop-zone');
+    const chooseButton = uploadForm.querySelector('#pilih-berkas');
+    const uploadHint = uploadForm.querySelector('#petunjuk-unggah');
+    const allowedExtensions = new Set(['pdf', 'ppt', 'pptx']);
+    const maximumSize = 20 * 1024 * 1024;
+    let isSubmitting = false;
+
+    const showMessage = (message, isError = false) => {
+        uploadHint.textContent = message;
+        uploadHint.classList.toggle('upload-error', isError);
+        uploadHint.setAttribute('role', isError ? 'alert' : 'status');
+    };
+
+    const submitFile = (file) => {
+        if (!file || isSubmitting) return;
+
+        const extension = file.name.split('.').pop()?.toLowerCase();
+
+        if (!allowedExtensions.has(extension)) {
+            showMessage('Format tidak didukung. Pilih file PDF, PPT, atau PPTX.', true);
+            return;
+        }
+
+        if (file.size > maximumSize) {
+            showMessage('Ukuran file melebihi batas 20 MB.', true);
+            return;
+        }
+
+        const transfer = new DataTransfer();
+        transfer.items.add(file);
+        fileInput.files = transfer.files;
+        isSubmitting = true;
+        chooseButton.disabled = true;
+        showMessage(`Mengunggah ${file.name}…`);
+        uploadForm.requestSubmit();
+    };
+
+    chooseButton.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', () => submitFile(fileInput.files[0]));
+
+    dropZone.addEventListener('click', (event) => {
+        if (event.target === dropZone || event.target.closest('.icon, .unggah-hint')) {
+            fileInput.click();
+        }
+    });
+
+    dropZone.addEventListener('keydown', (event) => {
+        if (event.target === dropZone && (event.key === 'Enter' || event.key === ' ')) {
+            event.preventDefault();
+            fileInput.click();
+        }
+    });
+
+    dropZone.addEventListener('dragover', (event) => {
+        event.preventDefault();
+        dropZone.classList.add('is-dragging');
+    });
+
+    dropZone.addEventListener('dragleave', (event) => {
+        if (!dropZone.contains(event.relatedTarget)) {
+            dropZone.classList.remove('is-dragging');
+        }
+    });
+
+    dropZone.addEventListener('drop', (event) => {
+        event.preventDefault();
+        dropZone.classList.remove('is-dragging');
+
+        if (event.dataTransfer.files.length > 1) {
+            showMessage('Unggah satu dokumen dalam satu waktu.', true);
+            return;
+        }
+
+        submitFile(event.dataTransfer.files[0]);
+    });
+
+    uploadForm.addEventListener('submit', (event) => {
+        if (!fileInput.files.length) {
+            event.preventDefault();
+            showMessage('Pilih atau seret satu dokumen untuk diunggah.', true);
+        }
+    });
+}

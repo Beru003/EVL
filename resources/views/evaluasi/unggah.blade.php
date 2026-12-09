@@ -26,24 +26,34 @@
             <h2 id="dokumen-baru"><span aria-hidden="true">⇧</span> Dokumen baru</h2>
             <small>PPT · PPTX · PDF</small>
         </div>
-        <div class="drop">
-            <b class="icon" aria-hidden="true">
-                ⇧
-            </b>
-            <div class="unggah-hint">
-                <h2>Seret dan lepas dokumen di sini</h2>
-                <p>atau pilih berkas dari perangkat Anda</p>
+        <form id="form-unggah" action="{{ route('unggah.simpan') }}" method="POST" enctype="multipart/form-data" novalidate>
+            @csrf
+            <input
+                id="input-berkas"
+                class="sr-only"
+                type="file"
+                name="berkas"
+                tabindex="-1"
+                accept=".pdf,.ppt,.pptx,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+                required
+            >
+            <div class="drop" id="drop-zone" tabindex="0" aria-label="Area unggah dokumen. Seret dokumen ke sini atau tekan Enter untuk memilih berkas.">
+                <b class="icon" aria-hidden="true">⇧</b>
+                <div class="unggah-hint">
+                    <h2>Seret dan lepas dokumen di sini</h2>
+                    <p>atau pilih berkas dari perangkat Anda</p>
+                </div>
+                <button class="button" id="pilih-berkas" type="button">
+                    ＋ Pilih Berkas
+                </button>
+                <p id="petunjuk-unggah" aria-live="polite">
+                    Format PPT, PPTX, atau PDF · Maksimum 20 MB
+                </p>
             </div>
-            <a class="button" href="{{ route('pratinjau') }}">
-                ＋ Pilih Berkas
-            </a>
-            <p>
-                Format PPT, PPTX, PDF · Maksimum 20 MB
-            </p>
-        </div>
-        <p class="center">
-            Prototipe ini membuka pratinjau dokumen contoh.
-        </p>
+            @error('berkas')
+                <p class="upload-error" role="alert">{{ $message }}</p>
+            @enderror
+        </form>
     </section>
     <h2 class="center steps" id="cara-kerja">
         CARA KERJA

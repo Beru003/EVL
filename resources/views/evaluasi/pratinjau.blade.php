@@ -20,7 +20,27 @@
         <li><span>3</span> Hasil Evaluasi</li>
     </ol>
     <div class="preview">
-        <x-dokumen />
+        <section class="viewer upload-viewer" aria-labelledby="judul-viewer">
+            <h2 class="bar viewer-title" id="judul-viewer">
+                <span aria-hidden="true">▤</span>
+                <span>{{ $upload['original_name'] }}</span>
+                <small>{{ strtoupper($upload['extension']) }}</small>
+            </h2>
+            @if ($upload['extension'] === 'pdf')
+                <iframe
+                    class="pdf-preview"
+                    src="{{ route('unggah.berkas') }}"
+                    title="Pratinjau {{ $upload['original_name'] }}"
+                ></iframe>
+            @else
+                <div class="upload-file-preview">
+                    <span aria-hidden="true">▤</span>
+                    <h3>{{ $upload['original_name'] }}</h3>
+                    <p>Berkas berhasil diunggah. Pratinjau salindia PPT/PPTX belum tersedia.</p>
+                    <a class="button" href="{{ route('unggah.berkas') }}">Unduh dokumen</a>
+                </div>
+            @endif
+        </section>
         <aside>
             <section>
                 <h2>
@@ -28,11 +48,11 @@
                 </h2>
                 <dl>
                     @foreach ([
-                        'Nama berkas' => 'Proposal Penelitian.pptx',
-                        'Format' => 'PPTX',
-                        'Ukuran' => '2,5 MB',
-                        'Jumlah salindia' => '9',
-                        'Diunggah' => 'Baru saja',
+                        'Nama berkas' => $upload['original_name'],
+                        'Format' => strtoupper($upload['extension']),
+                        'Ukuran' => number_format($upload['size'] / 1024 / 1024, 2, ',', '.').' MB',
+                        'Jumlah salindia' => 'Belum diproses',
+                        'Diunggah' => date('d/m/Y H:i', strtotime($upload['uploaded_at'])),
                     ] as $label => $nilai)
                         <div>
                             <dt>
@@ -46,7 +66,7 @@
                 </dl>
                 <div class="pratinjau-status">
                     <strong>Siap untuk dievaluasi</strong>
-                    Dokumen contoh berhasil dimuat.
+                    Dokumen berhasil diunggah dan tersimpan.
                 </div>
             </section>
             <section>

@@ -74,6 +74,39 @@
     padding: 24px;
     background: radial-gradient(50% 60% at 50% 40%, #95010140, #1a000040);
     border-color: #950101;
+    transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+    cursor: pointer;
+}
+.halaman-unggah .drop.is-dragging {
+    border-color: #ff827a;
+    background: radial-gradient(50% 60% at 50% 40%, #95010180, #1a000080);
+    box-shadow: 0 0 0 3px #ff827a40;
+}
+.halaman-unggah .drop:focus-visible {
+    outline: 2px solid #fff0f0;
+    outline-offset: 4px;
+}
+.halaman-unggah .drop .button {
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+.upload-error {
+    margin: 12px 0 0;
+    color: #ff827a !important;
+    font-weight: 600;
 }
 .halaman-unggah .drop .icon {
     margin: 0;
