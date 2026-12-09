@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\UploadedDocument;
+use Aws\S3\S3Client;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -31,12 +32,27 @@ class UnggahDokumenController extends Controller
         $extension = strtolower($file->getClientOriginalExtension());
         $path = 'uploads/'.Str::uuid().'.'.$extension;
         $stored = false;
+        $s3Client = null;
 
         try {
-            $stored = Storage::disk('supabase')->putFileAs('uploads', $file, basename($path));
+            $disk = config('filesystems.disks.supabase');
+            $s3Client = $this->supabaseS3Client($disk);
+            $stream = fopen($file->getRealPath(), 'rb');
 
-            if (! $stored) {
-                throw new \RuntimeException('Supabase Storage tidak menerima berkas.');
+            if ($stream === false) {
+                throw new \RuntimeException('Berkas unggahan tidak dapat dibaca.');
+            }
+
+            try {
+                $s3Client->putObject([
+                    'Bucket' => $disk['bucket'],
+                    'Key' => $path,
+                    'Body' => $stream,
+                    'ContentType' => $file->getMimeType() ?: 'application/octet-stream',
+                ]);
+                $stored = true;
+            } finally {
+                fclose($stream);
             }
 
             $token = $request->session()->get(self::TOKEN_KEY);
@@ -58,7 +74,10 @@ class UnggahDokumenController extends Controller
         } catch (Throwable $exception) {
             if ($stored) {
                 try {
-                    Storage::disk('supabase')->delete($path);
+                    $s3Client?->deleteObject([
+                        'Bucket' => config('filesystems.disks.supabase.bucket'),
+                        'Key' => $path,
+                    ]);
                 } catch (Throwable $cleanupException) {
                     report($cleanupException);
                 }
@@ -135,5 +154,21 @@ class UnggahDokumenController extends Controller
             ->whereKey($id)
             ->where('session_token', $token)
             ->first();
+    }
+
+    private function supabaseS3Client(array $disk): S3Client
+    {
+        return new S3Client([
+            'version' => 'latest',
+            'region' => $disk['region'],
+            'endpoint' => $disk['endpoint'],
+            'use_path_style_endpoint' => true,
+            'credentials' => [
+                'key' => $disk['key'],
+                'secret' => $disk['secret'],
+            ],
+            'request_checksum_calculation' => 'when_required',
+            'response_checksum_validation' => 'when_required',
+        ]);
     }
 }
