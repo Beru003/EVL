@@ -81,29 +81,54 @@
     background: #1a0000;
 }
 
-.upload-file-preview {
+.ppt-preview {
+    padding: 14px;
+}
+
+.ppt-preview-toolbar,
+.ppt-preview-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 4px 0 14px;
+}
+
+.ppt-preview-toolbar [disabled] {
+    cursor: not-allowed;
+    opacity: .45;
+}
+
+.ppt-preview-stage {
     display: grid;
-    min-height: 440px;
-    align-content: center;
-    justify-items: center;
-    gap: 12px;
-    padding: 32px;
+    min-height: 60vh;
+    place-items: center;
+    overflow: auto;
+    border: 1px solid #360909;
+    border-radius: 12px;
+    background: #170909;
+    padding: 16px;
+}
+
+.ppt-preview-stage svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+    background: white;
+}
+
+.ppt-preview-stage > p {
+    color: #d4a0a0;
     text-align: center;
 }
 
-.upload-file-preview > span {
+.ppt-preview-stage .ppt-preview-error {
     color: #ff827a;
-    font-size: 48px;
 }
 
-.upload-file-preview h3,
-.upload-file-preview p {
-    margin: 0;
-    overflow-wrap: anywhere;
-}
-
-.upload-file-preview .button {
-    margin-top: 8px;
+.ppt-preview-actions {
+    padding: 14px 0 0;
 }
 
 .pratinjau-page .slide h3 {

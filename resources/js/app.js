@@ -1,5 +1,73 @@
 import './bootstrap';
 
+const pptPreview = document.querySelector('#ppt-preview');
+
+if (pptPreview) {
+    const stage = pptPreview.querySelector('[data-slide-stage]');
+    const position = pptPreview.querySelector('[data-slide-position]');
+    const previous = pptPreview.querySelector('[data-slide-previous]');
+    const next = pptPreview.querySelector('[data-slide-next]');
+    const slideCount = document.querySelector('[data-slide-count]');
+
+    const showError = (message) => {
+        stage.replaceChildren(Object.assign(document.createElement('p'), {
+            className: 'ppt-preview-error',
+            textContent: message,
+        }));
+        position.textContent = 'Pratinjau tidak tersedia';
+    };
+
+    (async () => {
+        try {
+            const response = await fetch(pptPreview.dataset.fileUrl, {
+                credentials: 'same-origin',
+                headers: { Accept: 'application/octet-stream' },
+            });
+
+            if (!response.ok) {
+                throw new Error('Dokumen tidak dapat dimuat. Silakan unduh berkas untuk membukanya.');
+            }
+
+            const file = await response.blob();
+            const { parse, renderSlideToSvg } = await import('@web-ppt/core');
+            const presentation = await parse(file);
+            const slides = presentation.slides ?? [];
+
+            if (!slides.length) {
+                throw new Error('Tidak ada salindia yang dapat ditampilkan dari dokumen ini.');
+            }
+
+            let currentSlide = 0;
+            const render = () => {
+                stage.innerHTML = renderSlideToSvg(presentation, slides[currentSlide]);
+                position.textContent = `Salindia ${currentSlide + 1} dari ${slides.length}`;
+                if (slideCount) slideCount.textContent = String(slides.length);
+                previous.disabled = currentSlide === 0;
+                next.disabled = currentSlide === slides.length - 1;
+            };
+
+            previous.addEventListener('click', () => {
+                if (currentSlide > 0) {
+                    currentSlide -= 1;
+                    render();
+                }
+            });
+            next.addEventListener('click', () => {
+                if (currentSlide < slides.length - 1) {
+                    currentSlide += 1;
+                    render();
+                }
+            });
+
+            render();
+        } catch (error) {
+            console.error('Gagal memuat pratinjau presentasi:', error);
+            showError(error instanceof Error ? error.message : 'Pratinjau gagal dimuat. Silakan unduh dokumen.');
+            if (slideCount) slideCount.textContent = 'Tidak tersedia';
+        }
+    })();
+}
+
 const uploadForm = document.querySelector('#form-unggah');
 
 if (uploadForm) {

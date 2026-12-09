@@ -33,11 +33,23 @@
                     title="Pratinjau {{ $upload['original_name'] }}"
                 ></iframe>
             @else
-                <div class="upload-file-preview">
-                    <span aria-hidden="true">▤</span>
-                    <h3>{{ $upload['original_name'] }}</h3>
-                    <p>Berkas berhasil diunggah. Pratinjau salindia PPT/PPTX belum tersedia.</p>
-                    <a class="button" href="{{ route('unggah.berkas') }}">Unduh dokumen</a>
+                <div
+                    class="ppt-preview"
+                    id="ppt-preview"
+                    data-file-url="{{ route('unggah.berkas') }}"
+                    aria-label="Pratinjau salindia {{ $upload['original_name'] }}"
+                >
+                    <div class="ppt-preview-toolbar" aria-label="Navigasi salindia">
+                        <button class="button secondary" type="button" data-slide-previous disabled aria-label="Salindia sebelumnya">←</button>
+                        <span data-slide-position aria-live="polite">Memuat pratinjau…</span>
+                        <button class="button secondary" type="button" data-slide-next disabled aria-label="Salindia berikutnya">→</button>
+                    </div>
+                    <div class="ppt-preview-stage" data-slide-stage aria-live="polite">
+                        <p>Memuat pratinjau presentasi…</p>
+                    </div>
+                    <div class="ppt-preview-actions">
+                        <a class="button secondary" href="{{ route('unggah.berkas') }}">Unduh dokumen asli</a>
+                    </div>
                 </div>
             @endif
         </section>
@@ -51,7 +63,6 @@
                         'Nama berkas' => $upload['original_name'],
                         'Format' => strtoupper($upload['extension']),
                         'Ukuran' => number_format($upload['size'] / 1024 / 1024, 2, ',', '.').' MB',
-                        'Jumlah salindia' => 'Belum diproses',
                         'Diunggah' => date('d/m/Y H:i', strtotime($upload['uploaded_at'])),
                     ] as $label => $nilai)
                         <div>
@@ -63,6 +74,12 @@
                             </dd>
                         </div>
                     @endforeach
+                    @if ($upload['extension'] !== 'pdf')
+                        <div>
+                            <dt>Jumlah salindia</dt>
+                            <dd data-slide-count>Memuat…</dd>
+                        </div>
+                    @endif
                 </dl>
                 <div class="pratinjau-status">
                     <strong>Siap untuk dievaluasi</strong>

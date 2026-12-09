@@ -65,7 +65,10 @@ return [
             'key' => env('SUPABASE_STORAGE_ACCESS_KEY_ID'),
             'secret' => env('SUPABASE_STORAGE_SECRET_ACCESS_KEY'),
             'region' => env('SUPABASE_STORAGE_REGION', 'ap-southeast-1'),
-            'bucket' => env('SUPABASE_STORAGE_BUCKET', 'uploaded-files'),
+            // Environment variables set in hosting dashboards can accidentally
+            // include leading/trailing whitespace, which becomes part of the S3
+            // URL path and makes Supabase return a misleading 404.
+            'bucket' => trim((string) env('SUPABASE_STORAGE_BUCKET', 'uploaded-files')),
             'endpoint' => env('SUPABASE_STORAGE_ENDPOINT'),
             'use_path_style_endpoint' => true,
             'throw' => true,
