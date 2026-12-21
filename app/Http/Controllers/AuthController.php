@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use Illuminate\Auth\Events\Registered;
+use App\Services\VerificationDelivery;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -15,7 +15,7 @@ use Illuminate\View\View;
 
 class AuthController extends Controller
 {
-    public function register(Request $request): RedirectResponse
+    public function register(Request $request, VerificationDelivery $delivery): RedirectResponse
     {
         $request->merge(['email' => Str::lower(trim((string) $request->input('email')))]);
         $data = $request->validate([
@@ -29,9 +29,13 @@ class AuthController extends Controller
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
         ]);
-        event(new Registered($user));
         $request->session()->regenerate();
         $request->session()->put('pending_verification_id', $user->id);
+        if (! $delivery->send($user)) {
+            return redirect()->route('verification.notice')->withErrors([
+                'email' => 'Akun tersimpan, tetapi email verifikasi belum terkirim. Silakan coba kirim ulang.',
+            ]);
+        }
 
         return redirect()->route('verification.notice');
     }
@@ -77,13 +81,15 @@ class AuthController extends Controller
         return view('autentikasi.verifikasi-berhasil');
     }
 
-    public function resend(Request $request): RedirectResponse
+    public function resend(Request $request, VerificationDelivery $delivery): RedirectResponse
     {
         $user = User::find($request->session()->get('pending_verification_id'));
         if (! $user || $user->hasVerifiedEmail()) {
             return redirect()->route('masuk');
         }
-        $user->sendEmailVerificationNotification();
+        if (! $delivery->send($user)) {
+            return back()->withErrors(['email' => 'Email verifikasi belum terkirim. Silakan coba lagi atau hubungi pengelola EVL.']);
+        }
 
         return back()->with('status', 'Tautan verifikasi baru telah dikirim.');
     }

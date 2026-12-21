@@ -7,6 +7,9 @@
         <small>AKSES SISTEM</small>
         <h1>Periksa email Anda</h1>
         <p>Klik tautan verifikasi yang dikirim ke email Anda. Setelah berhasil, silakan masuk ke EVL.</p>
+        @if ($errors->any())
+            <div class="auth-errors" role="alert">{{ $errors->first() }}</div>
+        @endif
         @if (session('status'))
             <p role="status">{{ session('status') }}</p>
         @endif

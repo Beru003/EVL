@@ -19,6 +19,8 @@ MAIL_FROM_NAME=EVL
 
 Gunakan Sandi Aplikasi tanpa spasi. Simpan kredensial hanya di lingkungan server. Gmail memiliki batas pengiriman dan ketersediaan Sandi Aplikasi bergantung pada akun.
 
+Di Vercel, buka **Settings → Environment Variables** dan tambahkan variabel Gmail di atas untuk Production. Tambahkan `MAIL_TIMEOUT=8` dan pastikan `APP_URL` memakai URL HTTPS EVL. Redeploy setelah mengubah variabel. Pengiriman menggunakan SMTP secara langsung dengan batas waktu koneksi. Jika gagal, halaman verifikasi menampilkan pesan dan pengguna dapat mencoba kirim ulang. Periksa Runtime Logs untuk kategori kegagalan tanpa membagikan sandi.
+
 ## Login Google
 
 1. Buka Google Cloud Console dan buat atau pilih proyek.

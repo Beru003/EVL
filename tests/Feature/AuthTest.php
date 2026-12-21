@@ -78,6 +78,23 @@ class AuthTest extends TestCase
         $this->assertFalse($user->fresh()->hasVerifiedEmail());
     }
 
+    public function test_missing_smtp_configuration_does_not_claim_email_was_sent(): void
+    {
+        config(['mail.default' => 'smtp', 'mail.mailers.smtp.username' => null]);
+        Notification::fake();
+        $this->post(route('daftar.proses'), [
+            'name' => 'Demo',
+            'email' => 'demo@example.com',
+            'password' => 'password123',
+            'password_confirmation' => 'password123',
+        ])->assertRedirect(route('verification.notice'))->assertSessionHasErrors('email');
+        $user = User::where('email', 'demo@example.com')->firstOrFail();
+        Notification::assertNothingSent();
+        $this->get(route('verification.notice'))->assertOk();
+        $this->post(route('verification.send'))->assertSessionHasErrors('email');
+        $this->assertFalse($user->hasVerifiedEmail());
+    }
+
     public function test_google_creates_a_verified_account(): void
     {
         $this->mockGoogle('google-123', 'google@example.com');
