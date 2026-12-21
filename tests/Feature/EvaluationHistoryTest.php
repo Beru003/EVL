@@ -62,6 +62,17 @@ class EvaluationHistoryTest extends TestCase
         $this->get(route('hasil'))->assertRedirect(route('unggah'));
     }
 
+    public function test_verified_user_can_open_empty_history(): void
+    {
+        $user = User::create(['name' => 'Demo', 'email' => 'empty@example.com', 'password' => 'password123']);
+        $user->forceFill(['email_verified_at' => now()])->save();
+
+        $this->actingAs($user->refresh())->get(route('riwayat'))
+            ->assertOk()
+            ->assertSee('Nama Dokumen')
+            ->assertSee('Belum ada evaluasi tersimpan untuk akun ini.');
+    }
+
     public function test_guests_cannot_open_history(): void
     {
         $this->get(route('riwayat'))->assertRedirect(route('masuk'));

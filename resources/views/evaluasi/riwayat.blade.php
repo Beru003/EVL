@@ -34,9 +34,6 @@
                 <h2>Daftar Evaluasi</h2>
                 <p>Terbaru lebih dulu</p>
             </div>
-            @if ($evaluations->isEmpty())
-                <p>Belum ada evaluasi tersimpan untuk akun ini. Unggah dan evaluasi dokumen untuk memulai.</p>
-            @else
                 <div class="table-scroll" role="region" aria-label="Daftar evaluasi" tabindex="0">
                     <table>
                         <caption class="sr-only">Riwayat evaluasi milik akun Anda</caption>
@@ -50,7 +47,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($evaluations as $evaluation)
+                            @forelse ($evaluations as $evaluation)
                                 <tr>
                                     <td>{{ $evaluation['name'] }}</td>
                                     <td>{{ $evaluation['uploaded_at']->format('d/m/Y H:i') }}</td>
@@ -58,12 +55,17 @@
                                     <td><small class="risiko-{{ strtolower($evaluation['category']) }}">{{ $evaluation['category'] }}</small></td>
                                     <td><a href="{{ route('riwayat.hasil', $evaluation['id']) }}">Lihat hasil</a></td>
                                 </tr>
-                            @endforeach
+                            @empty
+                                <tr>
+                                    <td colspan="5">Belum ada evaluasi tersimpan untuk akun ini. Unggah dan evaluasi dokumen untuk memulai.</td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
-                {{ $evaluations->links() }}
-            @endif
+                @if ($evaluations->hasPages())
+                    {{ $evaluations->links() }}
+                @endif
         </section>
     </main>
 </div>

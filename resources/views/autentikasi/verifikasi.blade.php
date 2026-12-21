@@ -7,6 +7,7 @@
         <small>AKSES SISTEM</small>
         <h1>Periksa email Anda</h1>
         <p>Klik tautan verifikasi yang dikirim ke email Anda. Setelah berhasil, silakan masuk ke EVL.</p>
+        <p>Jika email belum terlihat di kotak masuk, periksa juga folder Spam atau Promosi.</p>
         @if ($errors->any())
             <div class="auth-errors" role="alert">{{ $errors->first() }}</div>
         @endif
