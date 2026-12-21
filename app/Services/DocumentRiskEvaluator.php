@@ -6,7 +6,7 @@ use RuntimeException;
 
 class DocumentRiskEvaluator
 {
-    public function __construct(private SensitiveDataDetector $detector) {}
+    public function __construct(private SensitiveDataDetector $detector, private RiskSettings $settings) {}
 
     public function evaluate(array $pages, int $likelihood): array
     {
@@ -20,7 +20,7 @@ class DocumentRiskEvaluator
             throw new RuntimeException('Tidak ada teks yang dapat diekstrak. Dokumen hasil pindai memerlukan OCR.');
         }
 
-        $types = config('evaluasi.types');
+        $types = $this->settings->types();
         $unique = [];
         $locations = [];
         $preview = [];
@@ -30,15 +30,16 @@ class DocumentRiskEvaluator
             $cursor = 0;
             foreach ($matches as $match) {
                 $type = $match['type'];
-                if (! isset($types[$type])) {
-                    continue;
+                if (isset($types[$type])) {
+                    $unique[$type][$match['fingerprint']] = true;
+                    $locations[$type][$number] = true;
                 }
-                $unique[$type][$match['fingerprint']] = true;
-                $locations[$type][$number] = true;
                 if ($match['offset'] > $cursor) {
                     $segments[] = ['text' => substr($text, $cursor, $match['offset'] - $cursor)];
                 }
-                $segments[] = ['text' => $match['masked'], 'type' => $type];
+                $segments[] = isset($types[$type])
+                    ? ['text' => $match['masked'], 'type' => $type]
+                    : ['text' => $match['masked']];
                 $cursor = $match['offset'] + $match['length'];
             }
             if ($cursor < strlen($text)) {

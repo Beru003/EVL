@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\EvaluasiDokumenController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\RiwayatEvaluasiController;
 use App\Http\Controllers\UnggahDokumenController;
@@ -17,6 +18,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/riwayat', [RiwayatEvaluasiController::class, 'index'])->name('riwayat');
     Route::get('/riwayat/{evaluation}', [RiwayatEvaluasiController::class, 'show'])
         ->whereNumber('evaluation')->name('riwayat.hasil');
+});
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified', 'can:access-admin'])->group(function () {
+    Route::get('/', [AdminController::class, 'index'])->name('index');
+    Route::get('/pengguna', [AdminController::class, 'users'])->name('users');
+    Route::patch('/pengguna/{user}', [AdminController::class, 'updateUser'])->whereNumber('user')->name('users.update');
+    Route::get('/parameter', [AdminController::class, 'parameters'])->name('parameters');
+    Route::patch('/parameter/{parameter}', [AdminController::class, 'updateParameter'])->name('parameters.update');
 });
 Route::middleware('guest')->group(function () {
     Route::view('/masuk', 'autentikasi.masuk')->name('masuk');

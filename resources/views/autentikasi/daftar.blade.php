@@ -37,7 +37,7 @@
                     <input id="nama-daftar" name="name" type="text" autocomplete="name" placeholder="Masukkan nama pengguna" value="{{ old('name') }}" required>
                 </label>
                 <label>
-                    Alamat posel
+                    Alamat email
                     <input id="email-daftar" name="email" type="email" autocomplete="email" placeholder="Masukkan alamat email Anda" value="{{ old('email') }}" required>
                 </label>
                 <label>

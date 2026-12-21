@@ -4,10 +4,29 @@ namespace Tests\Unit;
 
 use App\Services\DocumentRiskEvaluator;
 use App\Services\SensitiveDataDetector;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class DocumentRiskEvaluatorTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+        config([
+            'database.default' => 'sqlite',
+            'database.connections.sqlite.url' => null,
+            'database.connections.sqlite.database' => ':memory:',
+        ]);
+        DB::purge('sqlite');
+        if (DB::connection()->getDatabaseName() !== ':memory:') {
+            throw new \RuntimeException('Tests require an in-memory database.');
+        }
+        Artisan::call('migrate', ['--force' => true, '--path' => [
+            'database/migrations/0001_01_01_000000_create_users_table.php',
+            'database/migrations/2026_12_12_000001_create_admin_settings_tables.php',
+        ]]);
+    }
     public function test_detects_and_masks_supported_patterns(): void
     {
         $text = 'NIK 3201012301010001, email demo@example.com, HP 081234567890, kartu 4111 1111 1111 1111.';

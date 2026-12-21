@@ -13,6 +13,9 @@
         @endunless
 
         <a href="{{ route('riwayat') }}">Riwayat Evaluasi</a>
+        @can('access-admin')
+            <a href="{{ route('admin.index') }}">Dashboard Admin</a>
+        @endcan
 
         @auth
             <span class="navbar-avatar" role="img" aria-label="{{ auth()->user()->name }}">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>

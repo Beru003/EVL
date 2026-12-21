@@ -33,8 +33,10 @@ class DocumentEvaluationTest extends TestCase
         $this->artisan('migrate', [
             '--force' => true,
             '--path' => [
+                'database/migrations/0001_01_01_000000_create_users_table.php',
                 'database/migrations/2026_12_09_000000_create_uploaded_documents_table.php',
                 'database/migrations/2026_12_10_000000_create_document_evaluations_table.php',
+                'database/migrations/2026_12_12_000001_create_admin_settings_tables.php',
             ],
         ])->assertExitCode(0);
         Storage::fake('supabase');

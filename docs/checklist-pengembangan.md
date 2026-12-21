@@ -45,11 +45,11 @@ Urutan kerja sesuai rencana pengguna. Centang setelah pekerjaan selesai dan terv
 
 ## 6. Dashboard admin
 
-- [ ] Sepakati hak akses dan lindungi halaman admin.
-- [ ] Sediakan pengelolaan pengguna.
-- [ ] Sediakan pengelolaan parameter risiko dan bobot.
+- [x] Sepakati hak akses dan lindungi halaman admin.
+- [x] Sediakan pengelolaan status akses pengguna.
+- [x] Sediakan pengelolaan parameter risiko dan bobot.
 - [ ] Sediakan pengelolaan referensi risiko dan pembaruan embedding.
-- [ ] Uji perubahan konfigurasi serta catat aktivitas admin.
+- [x] Uji perubahan konfigurasi serta catat aktivitas admin.
 
 ## Catatan kerja
 

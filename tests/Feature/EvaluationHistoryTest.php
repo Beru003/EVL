@@ -36,6 +36,8 @@ class EvaluationHistoryTest extends TestCase
         $other = User::create(['name' => 'Other', 'email' => 'other@example.com', 'password' => 'password123']);
         $owner->forceFill(['email_verified_at' => now()])->save();
         $other->forceFill(['email_verified_at' => now()])->save();
+        $owner->refresh();
+        $other->refresh();
         $token = '00000000-0000-4000-8000-000000000001';
         $document = UploadedDocument::create([
             'user_id' => $owner->id,

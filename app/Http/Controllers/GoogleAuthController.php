@@ -37,10 +37,10 @@ class GoogleAuthController extends Controller
             $user = DB::transaction(function () use ($google, $email) {
                 $linked = User::where('google_id', $google->getId())->first();
                 if ($linked) {
-                    return $linked;
+                    return $linked->is_active ? $linked : null;
                 }
                 $existing = User::where('email', $email)->lockForUpdate()->first();
-                if ($existing && (! $existing->hasVerifiedEmail() || $existing->google_id)) {
+                if ($existing && (! $existing->is_active || ! $existing->hasVerifiedEmail() || $existing->google_id)) {
                     return null;
                 }
                 $user = $existing ?? User::create([

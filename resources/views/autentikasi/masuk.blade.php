@@ -33,7 +33,7 @@
             <form method="POST" action="{{ route('masuk.proses') }}">
                 @csrf
                 <label>
-                    Alamat posel
+                    Alamat email
                     <input id="email-masuk" name="email" type="email" autocomplete="email" placeholder="Masukkan alamat email Anda" value="{{ old('email') }}" required>
                 </label>
                 <label>

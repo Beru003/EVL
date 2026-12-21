@@ -5,6 +5,7 @@
 @import './hasil.css';
 @import './riwayat.css';
 @import './navbar.css';
+@import './admin.css';
 @source '../views/**/*.blade.php';
 
 :root {

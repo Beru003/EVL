@@ -28,6 +28,8 @@ class AuthTest extends TestCase
             '--path' => [
                 'database/migrations/0001_01_01_000000_create_users_table.php',
                 'database/migrations/2026_12_11_000000_add_google_id_to_users_table.php',
+                'database/migrations/2026_12_12_000000_add_role_to_users_table.php',
+                'database/migrations/2026_12_12_000001_create_admin_settings_tables.php',
             ],
         ]);
     }
