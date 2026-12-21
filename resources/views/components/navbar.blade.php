@@ -14,14 +14,14 @@
 
         <a href="{{ route('riwayat') }}">Riwayat Evaluasi</a>
 
-        @if (session('prototipe_masuk'))
-            <span class="navbar-avatar" role="img" aria-label="Pengguna demo">P</span>
+        @auth
+            <span class="navbar-avatar" role="img" aria-label="{{ auth()->user()->name }}">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
             <form method="POST" action="{{ route('keluar') }}">
                 @csrf
                 <button class="navbar-button" type="submit">Keluar</button>
             </form>
         @else
             <a class="navbar-button" href="{{ route('masuk') }}">Masuk</a>
-        @endif
+        @endauth
     </nav>
 </header>

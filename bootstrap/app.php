@@ -12,6 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->trustProxies(at: '*');
+        $middleware->redirectGuestsTo(fn () => route('masuk'));
+        $middleware->redirectUsersTo(fn () => route('unggah'));
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

@@ -29,31 +29,29 @@
             <small>AKSES SISTEM</small>
             <h1 id="judul-daftar">Buat Akun Baru</h1>
             <p>Daftar untuk memulai evaluasi risiko kebocoran informasi dan melindungi dokumen Anda.</p>
-            <div class="daftar-kolom">
+            @include('components.auth-messages')
+            <form method="POST" action="{{ route('daftar.proses') }}" class="daftar-kolom">
+                @csrf
                 <label>
                     Nama pengguna
-                    <input id="nama-daftar" name="name" type="text" autocomplete="name" placeholder="Masukkan nama pengguna">
+                    <input id="nama-daftar" name="name" type="text" autocomplete="name" placeholder="Masukkan nama pengguna" value="{{ old('name') }}" required>
                 </label>
                 <label>
                     Alamat posel
-                    <input id="email-daftar" name="email" type="email" autocomplete="email" placeholder="Masukkan alamat posel Anda">
+                    <input id="email-daftar" name="email" type="email" autocomplete="email" placeholder="Masukkan alamat email Anda" value="{{ old('email') }}" required>
                 </label>
                 <label>
                     Kata sandi
-                    <input id="password-daftar" name="password" type="password" autocomplete="new-password" placeholder="Masukkan kata sandi">
+                    <input id="password-daftar" name="password" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter" minlength="8" required>
                 </label>
                 <label>
                     Konfirmasi kata sandi
-                    <input id="password-konfirmasi" name="password_confirmation" type="password" autocomplete="new-password" placeholder="Masukkan kembali kata sandi">
+                    <input id="password-konfirmasi" name="password_confirmation" type="password" autocomplete="new-password" placeholder="Masukkan kembali kata sandi" required>
                 </label>
-                <label class="masuk-opsi">
-                    <input id="ingat-daftar" name="remember" type="checkbox">
-                    Ingat saya
-                </label>
-                <a class="button wide" href="{{ route('masuk') }}">Daftar →</a>
-            </div>
+                <button class="button wide" type="submit">Daftar →</button>
+            </form>
+            <p><a class="button secondary wide" href="{{ route('google.redirect') }}">Lanjutkan dengan Google</a></p>
             <p><a href="{{ route('masuk') }}">Sudah punya akun? Masuk</a></p>
-            <p class="masuk-catatan">ⓘ Halaman demonstrasi. Data akun tidak dikirim.</p>
         </div>
     </section>
 </main>

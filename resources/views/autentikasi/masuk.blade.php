@@ -29,15 +29,16 @@
             <small>AKSES SISTEM</small>
             <h1 id="judul-masuk">Masuk ke Sistem Evaluasi Risiko</h1>
             <p>Selamat datang kembali. Masuk untuk melanjutkan evaluasi dokumen Anda.</p>
-            <form method="POST" action="{{ route('masuk.demo') }}">
+            @include('components.auth-messages')
+            <form method="POST" action="{{ route('masuk.proses') }}">
                 @csrf
                 <label>
                     Alamat posel
-                    <input id="email-masuk" name="email" type="email" autocomplete="email" placeholder="Masukkan alamat posel Anda">
+                    <input id="email-masuk" name="email" type="email" autocomplete="email" placeholder="Masukkan alamat email Anda" value="{{ old('email') }}" required>
                 </label>
                 <label>
                     Kata sandi
-                    <input id="password-masuk" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi">
+                    <input id="password-masuk" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
                 </label>
                 <label class="masuk-opsi">
                     <input id="ingat-masuk" name="remember" type="checkbox">
@@ -45,8 +46,8 @@
                 </label>
                 <button class="button wide" type="submit">Masuk →</button>
             </form>
+            <p><a class="button secondary wide" href="{{ route('google.redirect') }}">Masuk dengan Google</a></p>
             <p><a href="{{ route('daftar') }}">Belum punya akun? Daftar</a></p>
-            <p class="masuk-catatan">ⓘ Halaman demonstrasi. Data akun tidak dikirim.</p>
         </div>
     </section>
 </main>

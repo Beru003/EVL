@@ -62,6 +62,7 @@ class UnggahDokumenController extends Controller
             }
 
             $document = UploadedDocument::create([
+                'user_id' => $request->user()?->id,
                 'session_token' => $token,
                 'original_name' => $file->getClientOriginalName(),
                 'path' => $path,
