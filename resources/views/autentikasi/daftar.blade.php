@@ -40,14 +40,14 @@
                     Alamat email
                     <input id="email-daftar" name="email" type="email" autocomplete="email" placeholder="Masukkan alamat email Anda" value="{{ old('email') }}" required>
                 </label>
-                <label>
-                    Kata sandi
-                    <input id="password-daftar" name="password" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter" minlength="8" required>
-                </label>
-                <label>
-                    Konfirmasi kata sandi
-                    <input id="password-konfirmasi" name="password_confirmation" type="password" autocomplete="new-password" placeholder="Masukkan kembali kata sandi" required>
-                </label>
+                <div class="password-control">
+                    <label for="password-daftar">Kata sandi</label>
+                    <x-password-field id="password-daftar" name="password" autocomplete="new-password" placeholder="Minimal 8 karakter" minlength="8" required />
+                </div>
+                <div class="password-control">
+                    <label for="password-konfirmasi">Konfirmasi kata sandi</label>
+                    <x-password-field id="password-konfirmasi" name="password_confirmation" autocomplete="new-password" placeholder="Masukkan kembali kata sandi" required />
+                </div>
                 <button class="button wide" type="submit">Daftar →</button>
             </form>
             <p><a class="button secondary wide" href="{{ route('google.redirect') }}">Lanjutkan dengan Google</a></p>

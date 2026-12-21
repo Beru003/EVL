@@ -36,10 +36,10 @@
                     Alamat email
                     <input id="email-masuk" name="email" type="email" autocomplete="email" placeholder="Masukkan alamat email Anda" value="{{ old('email') }}" required>
                 </label>
-                <label>
-                    Kata sandi
-                    <input id="password-masuk" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
-                </label>
+                <div class="password-control">
+                    <label for="password-masuk">Kata sandi</label>
+                    <x-password-field id="password-masuk" name="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required />
+                </div>
                 <label class="masuk-opsi">
                     <input id="ingat-masuk" name="remember" type="checkbox">
                     Ingat saya

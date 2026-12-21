@@ -1,5 +1,21 @@
 import './bootstrap';
 
+document.querySelectorAll('[data-password-field]').forEach((field) => {
+    const input = field.querySelector('input');
+    const button = field.querySelector('[data-password-toggle]');
+    const openIcon = button.querySelector('[data-eye-open]');
+    const closedIcon = button.querySelector('[data-eye-closed]');
+    button.hidden = false;
+    button.addEventListener('click', () => {
+        const visible = input.type === 'password';
+        input.type = visible ? 'text' : 'password';
+        button.setAttribute('aria-pressed', String(visible));
+        button.setAttribute('aria-label', visible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+        openIcon.toggleAttribute('hidden', visible);
+        closedIcon.toggleAttribute('hidden', !visible);
+    });
+});
+
 const setupDocumentNavigation = ({ count, label, position, previous, next, render }) => {
     let current = 1;
     const update = async () => {
