@@ -151,10 +151,14 @@ class UnggahDokumenController extends Controller
             return null;
         }
 
-        return UploadedDocument::query()
+        $document = UploadedDocument::query()
             ->whereKey($id)
             ->where('session_token', $token)
             ->first();
+
+        return $document && ($document->user_id === null || (int) $document->user_id === (int) $request->user()?->id)
+            ? $document
+            : null;
     }
 
     private function supabaseS3Client(array $disk): S3Client

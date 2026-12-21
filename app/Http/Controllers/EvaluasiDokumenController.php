@@ -68,8 +68,12 @@ class EvaluasiDokumenController extends Controller
         $token = $request->session()->get('dokumen_unggahan_token');
         $id = $request->session()->get('dokumen_unggahan_id');
 
-        return $token && $id
+        $document = $token && $id
             ? UploadedDocument::whereKey($id)->where('session_token', $token)->first()
+            : null;
+
+        return $document && ($document->user_id === null || (int) $document->user_id === (int) $request->user()?->id)
+            ? $document
             : null;
     }
 }

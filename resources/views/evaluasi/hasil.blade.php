@@ -7,7 +7,11 @@
 <main class="hasil-page" id="konten-utama">
     <div class="bar">
         <div>
-            <a href="{{ route('pratinjau') }}">← Kembali ke Pratinjau</a>
+            @if ($fromHistory ?? false)
+                <a href="{{ route('riwayat') }}">← Kembali ke Riwayat</a>
+            @else
+                <a href="{{ route('pratinjau') }}">← Kembali ke Pratinjau</a>
+            @endif
             <h1>Hasil Evaluasi</h1>
             <p>{{ $document->original_name }} · {{ $evaluatedAt->format('d/m/Y H:i') }}</p>
         </div>

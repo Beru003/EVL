@@ -38,10 +38,10 @@ Urutan kerja sesuai rencana pengguna. Centang setelah pekerjaan selesai dan terv
 
 ## 5. Riwayat evaluasi
 
-- [ ] Tampilkan daftar evaluasi milik pengguna.
-- [ ] Sediakan detail skor, temuan, dan rekomendasi.
+- [x] Tampilkan daftar evaluasi milik pengguna.
+- [x] Sediakan detail skor, temuan, dan rekomendasi.
 - [ ] Tambahkan pencarian atau filter bila disepakati.
-- [ ] Uji pembatasan akses riwayat.
+- [x] Uji pembatasan akses riwayat.
 
 ## 6. Dashboard admin
 

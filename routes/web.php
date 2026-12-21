@@ -3,7 +3,7 @@
 use App\Http\Controllers\EvaluasiDokumenController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GoogleAuthController;
-use App\Http\Controllers\PrototipeController;
+use App\Http\Controllers\RiwayatEvaluasiController;
 use App\Http\Controllers\UnggahDokumenController;
 use Illuminate\Support\Facades\Route;
 
@@ -13,7 +13,11 @@ Route::get('/unggah/berkas', [UnggahDokumenController::class, 'berkas'])->name('
 Route::get('/pratinjau', [UnggahDokumenController::class, 'pratinjau'])->name('pratinjau');
 Route::post('/evaluasi', [EvaluasiDokumenController::class, 'simpan'])->name('evaluasi.simpan');
 Route::get('/hasil', [EvaluasiDokumenController::class, 'hasil'])->name('hasil');
-Route::view('/riwayat', 'evaluasi.riwayat')->middleware(['auth', 'verified'])->name('riwayat');
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/riwayat', [RiwayatEvaluasiController::class, 'index'])->name('riwayat');
+    Route::get('/riwayat/{evaluation}', [RiwayatEvaluasiController::class, 'show'])
+        ->whereNumber('evaluation')->name('riwayat.hasil');
+});
 Route::middleware('guest')->group(function () {
     Route::view('/masuk', 'autentikasi.masuk')->name('masuk');
     Route::view('/daftar', 'autentikasi.daftar')->name('daftar');
