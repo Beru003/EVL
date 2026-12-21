@@ -3,6 +3,10 @@ FROM dunglas/frankenphp:1-php8.4-bookworm AS php-base
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
     && install-php-extensions pdo_pgsql zip
 
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libreoffice-impress \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY docker/php.ini /usr/local/etc/php/conf.d/99-evl-uploads.ini
 
 WORKDIR /app

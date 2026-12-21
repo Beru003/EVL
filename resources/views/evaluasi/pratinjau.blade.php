@@ -96,16 +96,27 @@
                     Evaluasi Dokumen
                 </h2>
                 <p>
-                    Tinjau contoh deteksi informasi sensitif dan skor risiko kebocoran.
+                    Pilih rencana akses untuk menghitung risiko kebocoran.
                 </p>
                 <ul class="pratinjau-daftar">
                     <li><span aria-hidden="true">✓</span> Informasi pribadi</li>
                     <li><span aria-hidden="true">✓</span> Informasi keuangan sensitif</li>
                     <li><span aria-hidden="true">✓</span> Skor risiko per salindia</li>
                 </ul>
-                <a class="button wide" href="{{ route('hasil') }}">
-                    Evaluasi
-                </a>
+                <form method="POST" action="{{ route('evaluasi.simpan') }}">
+                    @csrf
+                    <label for="likelihood">Rencana akses dokumen</label>
+                    <select id="likelihood" name="likelihood" required class="access-select">
+                        <option value="">Pilih rencana akses</option>
+                        @foreach (config('evaluasi.access') as $value => $label)
+                            <option value="{{ $value }}" @selected(old('likelihood') == $value)>{{ $value }} — {{ $label }}</option>
+                        @endforeach
+                    </select>
+                    @foreach ($errors->all() as $error)
+                        <p role="alert" class="hasil-catatan">{{ $error }}</p>
+                    @endforeach
+                    <button class="button wide" type="submit">Evaluasi</button>
+                </form>
                 <a class="button secondary wide" href="{{ route('unggah') }}">
                     ← Ganti Dokumen
                 </a>

@@ -204,3 +204,13 @@
     outline: 2px solid #fff0f0;
     outline-offset: 4px;
 }
+.access-select {
+    display: block;
+    width: 100%;
+    margin: .5rem 0 1rem;
+    padding: .65rem;
+    border: 1px solid #79302c;
+    border-radius: .5rem;
+    background: #210909;
+    color: #fff;
+}

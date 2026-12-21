@@ -1,0 +1,51 @@
+<?php
+
+namespace Tests\Unit;
+
+use App\Services\DocumentRiskEvaluator;
+use App\Services\SensitiveDataDetector;
+use Tests\TestCase;
+
+class DocumentRiskEvaluatorTest extends TestCase
+{
+    public function test_detects_and_masks_supported_patterns(): void
+    {
+        $text = 'NIK 3201012301010001, email demo@example.com, HP 081234567890, kartu 4111 1111 1111 1111.';
+        $matches = (new SensitiveDataDetector)->detect($text);
+        $this->assertEqualsCanonicalizing(['nik', 'email', 'phone', 'credit_card'], array_column($matches, 'type'));
+        $this->assertStringNotContainsString('3201012301010001', json_encode($matches));
+        $this->assertStringNotContainsString('4111111111111111', json_encode($matches));
+    }
+
+    public function test_unique_counts_and_highest_score_follow_prototype_rules(): void
+    {
+        $evaluator = app(DocumentRiskEvaluator::class);
+        $pages = [
+            1 => '3201012301010001 demo@example.com',
+            2 => '3201012301010001 demo@example.com',
+        ];
+        $result = $evaluator->evaluate($pages, 3);
+        $this->assertSame(12, $result['score']);
+        $this->assertSame('Sedang', $result['category']);
+        $this->assertSame(1, $result['findings'][0]['unique_count']);
+        $this->assertSame([1, 2], $result['findings'][0]['pages']);
+        $this->assertStringNotContainsString('demo@example.com', json_encode($result['preview']));
+    }
+
+    public function test_volume_and_category_boundaries_are_configurable(): void
+    {
+        $pages = [1 => implode(' ', array_map(fn ($i) => "user{$i}@example.com", range(1, 20)))];
+        $result = app(DocumentRiskEvaluator::class)->evaluate($pages, 5);
+        $this->assertSame(15, $result['score']);
+        $this->assertSame('Tinggi', $result['category']);
+        config(['evaluasi.volume_threshold' => 30]);
+        $this->assertSame(10, app(DocumentRiskEvaluator::class)->evaluate($pages, 5)['score']);
+    }
+
+    public function test_empty_findings_do_not_claim_a_validated_low_risk(): void
+    {
+        $result = app(DocumentRiskEvaluator::class)->evaluate([1 => 'Materi kuliah'], 1);
+        $this->assertSame(0, $result['score']);
+        $this->assertSame('Tidak ada temuan', $result['category']);
+    }
+}

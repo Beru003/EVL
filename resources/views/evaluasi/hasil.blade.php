@@ -2,167 +2,83 @@
 @section('navbar')
     @include('components.navbar')
 @endsection
-
 @section('judul', 'Hasil Evaluasi')
 @section('konten')
 <main class="hasil-page" id="konten-utama">
     <div class="bar">
         <div>
-            <a href="{{ route('unggah') }}">
-                ← Kembali ke Unggah
-            </a>
-            <h1>
-                Pratinjau dan Hasil Evaluasi
-            </h1>
-            <p>
-                Tinjau dokumen dan contoh informasi sensitif yang ditemukan.
-            </p>
+            <a href="{{ route('pratinjau') }}">← Kembali ke Pratinjau</a>
+            <h1>Hasil Evaluasi</h1>
+            <p>{{ $document->original_name }} · {{ $evaluatedAt->format('d/m/Y H:i') }}</p>
         </div>
-        <div>
-            <a class="button secondary" href="{{ route('pratinjau') }}">
-                Evaluasi Ulang
-            </a>
-            <button class="button" disabled>
-                Unduh Laporan
-            </button>
-        </div>
+        <a class="button secondary" href="{{ route('unggah') }}">Unggah Dokumen Baru</a>
     </div>
     <div class="result">
-        <x-dokumen hasil />
+        <section>
+            <h2>Ringkasan Risiko</h2>
+            <div class="score">
+                <strong>{{ $result['score'] }}<small>/25</small></strong>
+                <div>
+                    <p>Kategori</p>
+                    <strong>{{ $result['category'] }}</strong>
+                    <p>Rencana akses {{ $result['likelihood'] }} — {{ $result['access_label'] }}</p>
+                </div>
+            </div>
+            <p>Skor tertinggi dari seluruh jenis temuan, dihitung dengan dampak × kemungkinan.</p>
+            <p class="hasil-catatan">Aturan prototipe untuk demonstrasi. Bobot dan ambang masih memerlukan validasi.</p>
+        </section>
         <div>
             <section>
-                <div class="bar">
-                    <h2>Ringkasan Risiko</h2>
-                    <small class="hasil-status">Evaluasi selesai</small>
-                </div>
-                <div class="score">
-                    <strong>
-                        85,60
-                        <small>
-                            /100
-                        </small>
-                    </strong>
-                    <div>
-                        <p>
-                            Kategori
-                        </p>
-                        <small>
-                            ● Tinggi
-                        </small>
-                        <p>Tingkat Risiko</p>
-                        <span class="text-lg text-red-400">Tinggi</span>
-                        <p>
-                            Perlu ditinjau sebelum dibagikan.
-                        </p>
+                <h2>Informasi Sensitif yang Ditemukan</h2>
+                @if (count($result['findings']))
+                    <div class="table-scroll" tabindex="0" role="region" aria-label="Temuan sensitif">
+                        <table>
+                            <thead><tr><th>Jenis</th><th>Unik</th><th>Halaman / salindia</th><th>Dampak</th><th>Skor</th></tr></thead>
+                            <tbody>
+                            @foreach ($result['findings'] as $finding)
+                                <tr>
+                                    <td>{{ $finding['label'] }}</td>
+                                    <td>{{ $finding['unique_count'] }}</td>
+                                    <td>{{ implode(', ', $finding['pages']) }}</td>
+                                    <td>{{ $finding['impact'] }}</td>
+                                    <td>{{ $finding['score'] }}</td>
+                                </tr>
+                            @endforeach
+                            </tbody>
+                        </table>
                     </div>
-                </div>
-                <progress max="100" value="85.6" aria-label="Skor risiko">
-                    85,60
-                </progress>
-                <p class="bar">
-                    <span>
-                        Rendah
-                    </span>
-                    <span>
-                        Sedang
-                    </span>
-                    <span>
-                        Tinggi
-                    </span>
-                </p>
+                @else
+                    <p>Belum ditemukan pola yang cocok dengan aturan regex. Pemeriksaan manual tetap diperlukan.</p>
+                @endif
             </section>
+            @if (count($result['preview']))
+                <section>
+                    <h2>Teks Tersorot</h2>
+                    <p>Hasil ekstraksi teks per halaman atau salindia. Temuan disamarkan.</p>
+                    @foreach ($result['preview'] as $page => $segments)
+                        <details class="text-preview">
+                            <summary>Halaman / salindia {{ $page }}</summary>
+                            <p>@foreach ($segments as $segment)
+                                @if (isset($segment['type']))
+                                    <mark title="{{ $segment['type'] }}">{{ $segment['text'] }}</mark>
+                                @else
+                                    {{ $segment['text'] }}
+                                @endif
+                            @endforeach</p>
+                        </details>
+                    @endforeach
+                </section>
+            @endif
             <section>
-                <div class="bar">
-                    <h2>Informasi Sensitif yang Ditemukan</h2>
-                    <span class="text-xs text-red-400">3 temuan</span>
-                </div>
-                <div class="table-scroll" role="region" aria-label="Informasi sensitif yang ditemukan" tabindex="0">
-                <table>
-                    <caption class="sr-only">Informasi sensitif yang ditemukan pada dokumen</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">
-                                Jenis Informasi
-                            </th>
-                            <th scope="col">
-                                Temuan
-                            </th>
-                            <th scope="col">
-                                Lokasi
-                            </th>
-                            <th scope="col">
-                                Tingkat
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>
-                                NIK
-                            </td>
-                            <td>
-                                3273********0002
-                            </td>
-                            <td>
-                                Salindia 3
-                            </td>
-                            <td>
-                                <small>Tinggi</small>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                Posel
-                            </td>
-                            <td>
-                                adi******@gmail.com
-                            </td>
-                            <td>
-                                Salindia 5
-                            </td>
-                            <td>
-                                <small class="hasil-sedang">Sedang</small>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                Nomor telepon
-                            </td>
-                            <td>
-                                0812****7890
-                            </td>
-                            <td>
-                                Salindia 7
-                            </td>
-                            <td>
-                                <small class="hasil-sedang">Sedang</small>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-                </div>
-                <p class="hasil-catatan">
-                    Data sensitif disamarkan untuk menjaga privasi.
-                </p>
-            </section>
-            <section>
-                <h2>
-                    Rekomendasi
-                </h2>
-                <ol class="hasil-rekomendasi">
-                    <li>
-                        Hapus atau samarkan NIK pada salindia 3.
-                    </li>
-                    <li>
-                        Gunakan posel institusi dan nomor yang tidak bersifat pribadi.
-                    </li>
-                    <li>
-                        Tinjau ulang dokumen sebelum dibagikan kepada publik.
-                    </li>
-                </ol>
-                <p class="hasil-catatan border-t border-[#3d0000] pt-4 text-red-400">
-                    Evaluasi ulang setelah perbaikan untuk memastikan risiko telah berkurang.
-                </p>
+                <h2>Rekomendasi Awal</h2>
+                <ul class="hasil-rekomendasi">
+                    @forelse ($result['findings'] as $finding)
+                        <li>Tinjau {{ $finding['label'] }} pada halaman atau salindia {{ implode(', ', $finding['pages']) }}. Samarkan atau hapus jika tidak diperlukan oleh penerima.</li>
+                    @empty
+                        <li>Tinjau dokumen secara manual sebelum dibagikan.</li>
+                    @endforelse
+                </ul>
+                <p class="hasil-catatan">Rekomendasi ini berbasis aturan. Integrasi OpenAI belum diaktifkan.</p>
             </section>
         </div>
     </div>
