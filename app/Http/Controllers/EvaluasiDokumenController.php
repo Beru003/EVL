@@ -45,7 +45,7 @@ class EvaluasiDokumenController extends Controller
         return redirect()->route('hasil');
     }
 
-    public function hasil(Request $request): View|RedirectResponse
+    public function hasil(Request $request, DocumentRiskEvaluator $evaluator): View|RedirectResponse
     {
         $document = $this->currentDocument($request);
         if (! $document) {
@@ -58,7 +58,7 @@ class EvaluasiDokumenController extends Controller
 
         return view('evaluasi.hasil', [
             'document' => $document,
-            'result' => $evaluation->result,
+            'result' => $evaluator->normalizeStoredResult($evaluation->result),
             'evaluatedAt' => $evaluation->updated_at,
         ]);
     }

@@ -4,6 +4,7 @@
 return [
     'soffice_binary' => env('SOFFICE_BINARY', 'soffice'),
     'impact_max' => 5,
+    'score_max' => 100,
     'volume_threshold' => 20,
     'volume_increment' => 1,
     'types' => [
@@ -20,8 +21,8 @@ return [
         5 => 'Publik',
     ],
     'categories' => [
-        ['max' => 4, 'label' => 'Rendah'],
-        ['max' => 14, 'label' => 'Sedang'],
-        ['max' => 25, 'label' => 'Tinggi'],
+        ['max' => 19, 'label' => 'Rendah'],
+        ['max' => 59, 'label' => 'Sedang'],
+        ['max' => 100, 'label' => 'Tinggi'],
     ],
 ];

@@ -66,7 +66,7 @@ class DocumentEvaluationTest extends TestCase
             ->assertRedirect(route('hasil'));
         $this->get(route('hasil'))->assertOk()->assertSee('NIK')->assertSee('Sedang');
         $evaluation = DocumentEvaluation::firstOrFail();
-        $this->assertSame(8, $evaluation->result['score']);
+        $this->assertSame(32, $evaluation->result['score']);
         $this->assertStringNotContainsString('3201012301010001', $evaluation->getRawOriginal('result'));
         $this->assertStringNotContainsString('3201012301010001', json_encode($evaluation->result));
     }

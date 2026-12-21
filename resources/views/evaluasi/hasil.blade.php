@@ -17,14 +17,14 @@
         <section>
             <h2>Ringkasan Risiko</h2>
             <div class="score">
-                <strong>{{ $result['score'] }}<small>/25</small></strong>
+                <strong>{{ $result['score'] }}<small>/{{ $result['score_max'] }}</small></strong>
                 <div>
                     <p>Kategori</p>
                     <strong>{{ $result['category'] }}</strong>
                     <p>Rencana akses {{ $result['likelihood'] }} — {{ $result['access_label'] }}</p>
                 </div>
             </div>
-            <p>Skor tertinggi dari seluruh jenis temuan, dihitung dengan dampak × kemungkinan.</p>
+            <p>Skor tertinggi dari seluruh jenis temuan. Skor dasar {{ $result['raw_score'] }}/{{ $result['raw_max'] }} dikonversi ke skala {{ $result['score_max'] }}.</p>
             <p class="hasil-catatan">Aturan prototipe untuk demonstrasi. Bobot dan ambang masih memerlukan validasi.</p>
         </section>
         <div>
@@ -33,7 +33,7 @@
                 @if (count($result['findings']))
                     <div class="table-scroll" tabindex="0" role="region" aria-label="Temuan sensitif">
                         <table>
-                            <thead><tr><th>Jenis</th><th>Unik</th><th>Halaman / salindia</th><th>Dampak</th><th>Skor</th></tr></thead>
+                            <thead><tr><th>Jenis</th><th>Unik</th><th>Halaman / salindia</th><th>Dampak</th><th>Skor /{{ $result['score_max'] }}</th></tr></thead>
                             <tbody>
                             @foreach ($result['findings'] as $finding)
                                 <tr>

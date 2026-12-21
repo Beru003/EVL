@@ -50,7 +50,9 @@ class DocumentRiskEvaluator
         }
 
         $findings = [];
-        $score = 0;
+        $rawScore = 0;
+        $rawMax = config('evaluasi.impact_max') * max(array_keys(config('evaluasi.access')));
+        $scoreMax = config('evaluasi.score_max');
         foreach ($types as $type => $rule) {
             $count = count($unique[$type] ?? []);
             if ($count === 0) {
@@ -61,16 +63,18 @@ class DocumentRiskEvaluator
                 $rule['impact'] + ($count >= config('evaluasi.volume_threshold') ? config('evaluasi.volume_increment') : 0)
             );
             $typeScore = $impact * $likelihood;
-            $score = max($score, $typeScore);
+            $rawScore = max($rawScore, $typeScore);
             $findings[] = [
                 'type' => $type,
                 'label' => $rule['label'],
                 'unique_count' => $count,
                 'pages' => array_keys($locations[$type]),
                 'impact' => $impact,
-                'score' => $typeScore,
+                'raw_score' => $typeScore,
+                'score' => $this->scaleScore($typeScore, $rawMax, $scoreMax),
             ];
         }
+        $score = $this->scaleScore($rawScore, $rawMax, $scoreMax);
         $category = 'Tidak ada temuan';
         if ($score > 0) {
             foreach (config('evaluasi.categories') as $range) {
@@ -83,6 +87,9 @@ class DocumentRiskEvaluator
 
         return [
             'score' => $score,
+            'raw_score' => $rawScore,
+            'score_max' => $scoreMax,
+            'raw_max' => $rawMax,
             'category' => $category,
             'likelihood' => $likelihood,
             'access_label' => config('evaluasi.access')[$likelihood],
@@ -96,5 +103,31 @@ class DocumentRiskEvaluator
                 'categories' => config('evaluasi.categories'),
             ],
         ];
+    }
+
+    /** Present previously saved 0–25 results on the same 0–100 scale. */
+    public function normalizeStoredResult(array $result): array
+    {
+        if (isset($result['score_max'])) {
+            return $result;
+        }
+        $rawMax = ($result['rules']['impact_max'] ?? 5) * 5;
+        $scoreMax = config('evaluasi.score_max');
+        $result['raw_max'] = $rawMax;
+        $result['score_max'] = $scoreMax;
+        $result['raw_score'] = $result['score'];
+        $result['score'] = $this->scaleScore($result['raw_score'], $rawMax, $scoreMax);
+        foreach ($result['findings'] as &$finding) {
+            $finding['raw_score'] = $finding['score'];
+            $finding['score'] = $this->scaleScore($finding['raw_score'], $rawMax, $scoreMax);
+        }
+        unset($finding);
+
+        return $result;
+    }
+
+    private function scaleScore(int $score, int $rawMax, int $scoreMax): int
+    {
+        return (int) round($score / $rawMax * $scoreMax);
     }
 }

@@ -25,7 +25,8 @@ class DocumentRiskEvaluatorTest extends TestCase
             2 => '3201012301010001 demo@example.com',
         ];
         $result = $evaluator->evaluate($pages, 3);
-        $this->assertSame(12, $result['score']);
+        $this->assertSame(48, $result['score']);
+        $this->assertSame(12, $result['raw_score']);
         $this->assertSame('Sedang', $result['category']);
         $this->assertSame(1, $result['findings'][0]['unique_count']);
         $this->assertSame([1, 2], $result['findings'][0]['pages']);
@@ -36,10 +37,27 @@ class DocumentRiskEvaluatorTest extends TestCase
     {
         $pages = [1 => implode(' ', array_map(fn ($i) => "user{$i}@example.com", range(1, 20)))];
         $result = app(DocumentRiskEvaluator::class)->evaluate($pages, 5);
-        $this->assertSame(15, $result['score']);
+        $this->assertSame(60, $result['score']);
         $this->assertSame('Tinggi', $result['category']);
         config(['evaluasi.volume_threshold' => 30]);
-        $this->assertSame(10, app(DocumentRiskEvaluator::class)->evaluate($pages, 5)['score']);
+        $this->assertSame(40, app(DocumentRiskEvaluator::class)->evaluate($pages, 5)['score']);
+    }
+
+    public function test_maximum_score_and_legacy_results_use_the_new_scale(): void
+    {
+        $evaluator = app(DocumentRiskEvaluator::class);
+        $pages = [1 => implode(' ', array_map(fn ($i) => '90000000000000'.sprintf('%02d', $i), range(1, 20)))];
+        $result = $evaluator->evaluate($pages, 5);
+        $this->assertSame(100, $result['score']);
+        $this->assertSame('Tinggi', $result['category']);
+
+        $legacy = $evaluator->normalizeStoredResult([
+            'score' => 12, 'category' => 'Sedang',
+            'findings' => [['score' => 12]],
+            'rules' => ['impact_max' => 5],
+        ]);
+        $this->assertSame(48, $legacy['score']);
+        $this->assertSame(48, $legacy['findings'][0]['score']);
     }
 
     public function test_empty_findings_do_not_claim_a_validated_low_risk(): void
