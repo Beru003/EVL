@@ -138,7 +138,10 @@
         <h2 id="judul-proses">Memproses evaluasi</h2>
         <p>{{ $upload['original_name'] }}</p>
         <div class="evaluation-progress">
-            <progress max="100" value="0" data-process-progress aria-label="Kemajuan evaluasi"></progress>
+            <div class="evaluation-track">
+                <progress max="100" value="0" data-process-progress aria-label="Kemajuan evaluasi"></progress>
+                <span class="evaluation-fill" aria-hidden="true"></span>
+            </div>
             <strong data-process-percent>0%</strong>
         </div>
         <p id="pesan-proses" role="status" aria-live="polite" data-process-message>Menyiapkan evaluasi…</p>

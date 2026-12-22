@@ -20,7 +20,56 @@
 .evaluation-dialog [hidden], [data-evaluation-error][hidden] { display: none; }
 .evaluation-dialog .button { margin: 8px 8px 0 0; }
 .evaluation-progress { display: flex; align-items: center; gap: 12px; margin: 18px 0; }
-.evaluation-progress progress { flex: 1; height: 14px; accent-color: #e84b30; }
+.evaluation-track {
+    position: relative;
+    flex: 1;
+    height: 12px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #3a4049;
+    isolation: isolate;
+}
+.evaluation-track progress {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.evaluation-track::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 30%, #ffffff20 50%, transparent 70%);
+    background-size: 220% 100%;
+    animation: evaluation-track-shimmer 1.7s linear infinite;
+}
+.evaluation-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--progress, 0%);
+    border-radius: inherit;
+    background: linear-gradient(90deg, #d9341c, #ff6542);
+    box-shadow: 0 0 12px #f04b3670;
+    transition: width .65s cubic-bezier(.22, 1, .36, 1);
+    overflow: hidden;
+}
+.evaluation-fill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 25%, #ffffff65 50%, transparent 75%);
+    background-size: 180% 100%;
+    animation: evaluation-track-shimmer 1.25s linear infinite;
+}
+@keyframes evaluation-track-shimmer {
+    from { background-position: 160% 0; }
+    to { background-position: -160% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .evaluation-track::before, .evaluation-fill::after { animation: none; }
+    .evaluation-fill { transition: none; }
+}
 .navigation-progress {
     position: fixed;
     z-index: 9999;

@@ -11,7 +11,10 @@
         <h1>Memproses Evaluasi</h1>
         <p>{{ $document->original_name }}</p>
         <div class="evaluation-progress">
-            <progress max="100" value="0" data-process-progress aria-label="Kemajuan evaluasi"></progress>
+            <div class="evaluation-track">
+                <progress max="100" value="0" data-process-progress aria-label="Kemajuan evaluasi"></progress>
+                <span class="evaluation-fill" aria-hidden="true"></span>
+            </div>
             <strong data-process-percent>0%</strong>
         </div>
         <p role="status" aria-live="polite" data-process-message>

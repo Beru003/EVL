@@ -11,6 +11,10 @@ function createEvaluationProcessor(panel) {
     let timer;
     let generation = 0;
 
+    const setProgress = (value) => {
+        progress.value = value;
+        progress.parentElement.style.setProperty('--progress', `${value}%`);
+    };
     const headers = { Accept: 'application/json', 'X-CSRF-TOKEN': panel.dataset.csrf };
     const showRetry = (text) => {
         stopped = true;
@@ -41,7 +45,7 @@ function createEvaluationProcessor(panel) {
             if (stopped || current !== generation) return;
             failures = 0;
             const value = Math.max(0, Math.min(100, Number(state.progress) || 0));
-            progress.value = value;
+            setProgress(value);
             percent.textContent = `${value}%`;
             message.textContent = state.stage;
             if (state.status === 'complete') {
@@ -75,7 +79,7 @@ function createEvaluationProcessor(panel) {
         submissionFailures = 0;
         retry.hidden = true;
         if (close) close.hidden = true;
-        progress.value = 0;
+        setProgress(0);
         percent.textContent = '0%';
         message.textContent = 'Menyiapkan evaluasi…';
         poll(generation);
@@ -121,6 +125,7 @@ if (dialog && form && typeof dialog.showModal === 'function') {
         dialog.querySelector('[data-process-retry]').hidden = true;
         dialog.querySelector('[data-process-close]').hidden = true;
         dialog.querySelector('[data-process-progress]').value = 0;
+        dialog.querySelector('.evaluation-track').style.setProperty('--progress', '0%');
         dialog.querySelector('[data-process-percent]').textContent = '0%';
         message.textContent = 'Menyiapkan evaluasi…';
         dialog.showModal();
