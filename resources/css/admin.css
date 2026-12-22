@@ -28,3 +28,61 @@
     .admin-stats { grid-template-columns: minmax(0, 1fr); }
     .admin-main { padding: 20px 16px; }
 }
+
+.admin-menu-toggle, .admin-menu-toggle[hidden] { display: none; }
+
+@media (max-width: 1024px), (hover: none) and (pointer: coarse) and (max-width: 1366px) {
+    .halaman-admin .admin-shell { grid-template-columns: minmax(0, 1fr); }
+    .halaman-admin .admin-sidebar.menu-ready {
+        position: relative;
+        z-index: 20;
+        padding: 12px 16px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+    .admin-sidebar-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+    .admin-sidebar-header h2 { margin: 4px 0 0; }
+    .admin-sidebar.menu-ready .admin-menu-toggle:not([hidden]) {
+        display: flex;
+        flex: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #292d35;
+        color: #f5f6f8;
+        cursor: pointer;
+    }
+    .admin-menu-toggle span {
+        width: 21px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+    }
+    .admin-sidebar.menu-ready > nav { display: none; }
+    .admin-sidebar.menu-ready.menu-open > nav {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 12px;
+        right: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #202329;
+        box-shadow: 0 12px 24px #0004;
+    }
+    .admin-sidebar.menu-ready > nav a { min-height: 44px; }
+}

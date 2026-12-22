@@ -50,6 +50,8 @@ document.querySelectorAll('.navbar').forEach((root) =>
     compactNavigation(root, '.navbar-menu-toggle', '.navbar-links'));
 document.querySelectorAll('.riwayat-sidebar').forEach((root) =>
     compactNavigation(root, '.riwayat-menu-toggle', '.riwayat-sidebar-menu'));
+document.querySelectorAll('.admin-sidebar').forEach((root) =>
+    compactNavigation(root, '.admin-menu-toggle', 'nav'));
 
 const uploadForm = document.querySelector('#form-unggah');
 
