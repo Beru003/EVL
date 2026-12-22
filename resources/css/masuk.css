@@ -77,25 +77,31 @@
     min-height: max(850px, calc(100vh - 48px));
     margin: 0;
     padding: 48px clamp(32px, 5vw, 72px);
-    border: 1px solid #e0dfd8;
-    border-radius: 28px;
-    background: #f8f7f0;
-    color: #202329;
-    color-scheme: light;
+    border: 1px solid #424751;
+    border-radius: 24px;
+    background: #202329;
+    color: #f5f6f8;
+    color-scheme: dark;
 }
-.halaman-masuk .masuk-panel p { color: #515762; }
+.halaman-masuk .masuk-panel p { color: #b9bec8; }
 .halaman-masuk .masuk-panel input:not([type='checkbox']) {
-    background: #fff;
-    border-color: #bfc2c7;
-    color: #202329;
+    background: #282c34;
+    border-color: #454a55;
+    color: #f5f6f8;
 }
-.halaman-masuk .masuk-panel input::placeholder { color: #666d78; }
-.halaman-masuk .masuk-panel .masuk-opsi { color: #515762; }
-.halaman-masuk .masuk-panel .password-toggle { color: #454a55; }
-.halaman-masuk .masuk-panel .password-toggle:hover { background: #eeeae3; }
-.halaman-masuk .masuk-panel .auth-errors { color: #a82112; }
-.halaman-masuk .masuk-panel a:not(.button) { color: #a82112; }
-.halaman-masuk .masuk-panel :focus-visible { outline-color: #a82112; }
+.halaman-masuk .masuk-panel input::placeholder { color: #aeb4bf; }
+.halaman-masuk .masuk-panel .masuk-opsi { color: #b9bec8; }
+.halaman-masuk .masuk-panel .password-toggle { color: #f5f6f8; }
+.halaman-masuk .masuk-panel .password-toggle:hover { background: #383039; }
+.halaman-masuk .masuk-panel .auth-errors { color: #ff806b; }
+.halaman-masuk .masuk-panel a:not(.button) { color: #ff806b; }
+.halaman-masuk .masuk-panel :focus-visible { outline-color: #ff806b; }
+.halaman-masuk .masuk-panel .button.secondary {
+    background: #2c3039;
+    border: 1px solid #454a55;
+    color: #f5f6f8;
+}
+.halaman-masuk .masuk-panel .button.secondary:hover { background: #383e48; }
 .masuk-panel h2,
 .masuk-panel h1 {
     margin: 12px 0;
