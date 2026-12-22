@@ -32,7 +32,12 @@
 .admin-menu-toggle, .admin-menu-toggle[hidden] { display: none; }
 
 @media (max-width: 1024px), (hover: none) and (pointer: coarse) and (max-width: 1366px) {
-    .halaman-admin .admin-shell { grid-template-columns: minmax(0, 1fr); }
+    .halaman-admin .admin-shell {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: max-content 1fr;
+        align-content: start;
+    }
+    .halaman-admin .admin-main { padding: 20px clamp(16px, 4vw, 32px); }
     .halaman-admin .admin-sidebar.menu-ready {
         position: relative;
         z-index: 20;
