@@ -7,7 +7,13 @@
         </span>
     </a>
 
-    <nav class="navbar-links" aria-label="Navigasi utama">
+    <button class="navbar-menu-toggle" type="button" aria-label="Buka menu navigasi"
+        aria-controls="navbar-main-links" aria-expanded="false" hidden>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+    </button>
+    <nav class="navbar-links" id="navbar-main-links" aria-label="Navigasi utama">
         @unless (request()->routeIs('admin.*'))
             @unless (request()->routeIs('unggah'))
                 <a href="{{ route('unggah') }}">Unggah Dokumen</a>

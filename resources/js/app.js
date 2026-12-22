@@ -20,6 +20,32 @@ import './document-preview';
 import './evaluation-processing';
 import './navigation-progress';
 
+document.querySelectorAll('.navbar').forEach((navbar) => {
+    const toggle = navbar.querySelector('.navbar-menu-toggle');
+    const menu = navbar.querySelector('.navbar-links');
+    if (!toggle || !menu) return;
+
+    const setOpen = (open) => {
+        navbar.classList.toggle('menu-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+    };
+    navbar.classList.add('menu-ready');
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    navbar.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+    document.addEventListener('click', (event) => {
+        if (!navbar.contains(event.target) || event.target.closest('.navbar-links a')) setOpen(false);
+    });
+    window.matchMedia('(max-width: 1024px), (hover: none) and (pointer: coarse) and (max-width: 1366px)')
+        .addEventListener('change', () => setOpen(false));
+});
+
 const uploadForm = document.querySelector('#form-unggah');
 
 if (uploadForm) {
