@@ -117,3 +117,114 @@
     outline: 2px solid #f5f6f8;
     outline-offset: 4px;
 }
+
+.riwayat-sidebar-menu {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+.riwayat-menu-toggle, .riwayat-menu-toggle[hidden] { display: none; }
+
+@media (max-width: 1024px), (hover: none) and (pointer: coarse) and (max-width: 1366px) {
+    .history.riwayat-page {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        padding: 20px;
+        min-height: auto;
+    }
+    .history.riwayat-page > aside { padding: 0; }
+    .riwayat-page > aside.menu-ready {
+        position: relative;
+        z-index: 20;
+        padding: 12px 16px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #202329;
+    }
+    .riwayat-sidebar-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+    .riwayat-sidebar-header h2 { margin: 0; }
+    .riwayat-sidebar.menu-ready .riwayat-menu-toggle:not([hidden]) {
+        display: flex;
+        flex: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #292d35;
+        color: #f5f6f8;
+        cursor: pointer;
+    }
+    .riwayat-menu-toggle span { width: 21px; height: 2px; border-radius: 2px; background: currentColor; }
+    .riwayat-sidebar.menu-ready .riwayat-sidebar-menu { display: none; }
+    .riwayat-sidebar.menu-ready.menu-open .riwayat-sidebar-menu {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        right: 0;
+        display: flex;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #202329;
+        box-shadow: 0 12px 24px #0004;
+    }
+    .riwayat-page > aside.menu-ready .riwayat-sidebar-menu nav {
+        flex-direction: column;
+        align-items: stretch;
+        margin-top: 8px;
+    }
+    .riwayat-sidebar-menu nav a { display: block; padding: 12px; }
+    .riwayat-sidebar-menu .riwayat-sidebar-bawah { padding-top: 12px; }
+}
+
+@media (max-width: 600px) {
+    .riwayat-page section .table-scroll { overflow: visible; }
+    .riwayat-page table, .riwayat-page tbody { display: block; width: 100%; }
+    .riwayat-page thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .riwayat-page tbody { display: grid; gap: 14px; }
+    .riwayat-page tbody tr {
+        display: grid;
+        gap: 8px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #282c34;
+    }
+    .riwayat-page tbody td {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 3px 10px;
+        min-width: 0;
+        height: auto;
+        padding: 4px 0;
+        border: 0;
+        overflow-wrap: anywhere;
+    }
+    .riwayat-page tbody td::before {
+        content: attr(data-label);
+        flex: 0 0 105px;
+        color: var(--muted);
+        font-size: 13px;
+    }
+    .riwayat-page tbody td:first-child { display: block; font-weight: 600; }
+    .riwayat-page tbody td:first-child::before { display: block; margin-bottom: 4px; font-weight: 400; }
+    .riwayat-page tbody .riwayat-empty { font-weight: 400; }
+    .riwayat-page tbody .riwayat-empty::before { display: none; }
+    .riwayat-page tbody td a { padding-block: 4px; color: #ff806b; }
+}

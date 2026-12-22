@@ -20,31 +20,36 @@ import './document-preview';
 import './evaluation-processing';
 import './navigation-progress';
 
-document.querySelectorAll('.navbar').forEach((navbar) => {
-    const toggle = navbar.querySelector('.navbar-menu-toggle');
-    const menu = navbar.querySelector('.navbar-links');
+const compactNavigation = (root, toggleSelector, menuSelector) => {
+    const toggle = root.querySelector(toggleSelector);
+    const menu = root.querySelector(menuSelector);
     if (!toggle || !menu) return;
 
     const setOpen = (open) => {
-        navbar.classList.toggle('menu-open', open);
+        root.classList.toggle('menu-open', open);
         toggle.setAttribute('aria-expanded', String(open));
         toggle.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
     };
-    navbar.classList.add('menu-ready');
+    root.classList.add('menu-ready');
     toggle.hidden = false;
     toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-    navbar.addEventListener('keydown', (event) => {
+    root.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
             setOpen(false);
             toggle.focus();
         }
     });
     document.addEventListener('click', (event) => {
-        if (!navbar.contains(event.target) || event.target.closest('.navbar-links a')) setOpen(false);
+        if (!root.contains(event.target) || menu.contains(event.target) && event.target.closest('a')) setOpen(false);
     });
     window.matchMedia('(max-width: 1024px), (hover: none) and (pointer: coarse) and (max-width: 1366px)')
         .addEventListener('change', () => setOpen(false));
-});
+};
+
+document.querySelectorAll('.navbar').forEach((root) =>
+    compactNavigation(root, '.navbar-menu-toggle', '.navbar-links'));
+document.querySelectorAll('.riwayat-sidebar').forEach((root) =>
+    compactNavigation(root, '.riwayat-menu-toggle', '.riwayat-sidebar-menu'));
 
 const uploadForm = document.querySelector('#form-unggah');
 

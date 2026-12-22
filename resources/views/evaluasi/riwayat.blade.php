@@ -2,11 +2,18 @@
 @section('judul', 'Riwayat Evaluasi')
 @section('konten')
 <div class="history riwayat-page">
-    <aside>
-        <h2 class="flex items-center gap-2.5">
-            <img src="{{ asset('images/LOGO%20EVL.svg') }}" alt="" width="44" height="44" class="object-contain">
-            EVALUASI RISIKO
-        </h2>
+    <aside class="riwayat-sidebar">
+        <div class="riwayat-sidebar-header">
+            <h2 class="flex items-center gap-2.5">
+                <img src="{{ asset('images/LOGO%20EVL.svg') }}" alt="" width="44" height="44" class="object-contain">
+                EVALUASI RISIKO
+            </h2>
+            <button class="riwayat-menu-toggle" type="button" aria-label="Buka menu navigasi"
+                aria-controls="riwayat-sidebar-menu" aria-expanded="false" hidden>
+                <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+            </button>
+        </div>
+        <div class="riwayat-sidebar-menu" id="riwayat-sidebar-menu">
         <p>Sistem Evaluasi Risiko Kebocoran Informasi</p>
         <nav aria-label="Navigasi riwayat">
             <a class="riwayat-aktif" href="{{ route('riwayat') }}" aria-current="page">Riwayat Evaluasi</a>
@@ -18,6 +25,7 @@
                 @csrf
                 <button class="button secondary" type="submit">Keluar</button>
             </form>
+        </div>
         </div>
     </aside>
     <main id="konten-utama">
@@ -49,15 +57,15 @@
                         <tbody>
                             @forelse ($evaluations as $evaluation)
                                 <tr>
-                                    <td>{{ $evaluation['name'] }}</td>
-                                    <td>{{ $evaluation['uploaded_at']->format('d/m/Y H:i') }}</td>
-                                    <td>{{ $evaluation['score'] === null ? '—' : $evaluation['score'].'/100' }}</td>
-                                    <td><small class="risiko-{{ strtolower($evaluation['category']) }}">{{ $evaluation['category'] }}</small></td>
-                                    <td><a href="{{ route('riwayat.hasil', $evaluation['id']) }}">Lihat hasil</a></td>
+                                    <td data-label="Nama dokumen">{{ $evaluation['name'] }}</td>
+                                    <td data-label="Tanggal unggah">{{ $evaluation['uploaded_at']->format('d/m/Y H:i') }}</td>
+                                    <td data-label="Skor risiko">{{ $evaluation['score'] === null ? '—' : $evaluation['score'].'/100' }}</td>
+                                    <td data-label="Kategori"><small class="risiko-{{ strtolower($evaluation['category']) }}">{{ $evaluation['category'] }}</small></td>
+                                    <td data-label="Aksi"><a href="{{ route('riwayat.hasil', $evaluation['id']) }}">Lihat hasil</a></td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5">Belum ada evaluasi tersimpan untuk akun ini. Unggah dan evaluasi dokumen untuk memulai.</td>
+                                    <td class="riwayat-empty" colspan="5">Belum ada evaluasi tersimpan untuk akun ini. Unggah dan evaluasi dokumen untuk memulai.</td>
                                 </tr>
                             @endforelse
                         </tbody>
