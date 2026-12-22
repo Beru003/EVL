@@ -39,16 +39,5 @@
         $highlightData = ['semantic' => $semanticTargets, 'types' => array_column($result['findings'] ?? [], 'type')];
     @endphp
     <script type="application/json" id="result-highlight-targets">@json($highlightData)</script>
-    <p class="result-preview-warning" data-highlight-warning hidden>Beberapa sorotan tidak dapat ditempatkan pada pratinjau. Lihat rincian temuan di samping.</p>
-    @if (! empty($result['preview']))
-        <details class="result-text-alternative">
-            <summary>Lihat teks yang ditandai</summary>
-            @foreach ($result['preview'] as $page => $segments)
-                <details class="text-preview">
-                    <summary>Halaman/slide {{ $page }}</summary>
-                    <p>@foreach ($segments as $segment)@if (isset($segment['type']))<mark>{{ $segment['text'] }}</mark>@else{{ $segment['text'] }}@endif @endforeach</p>
-                </details>
-            @endforeach
-        </details>
-    @endif
+    <p class="result-preview-warning" data-highlight-warning hidden>Beberapa bagian belum dapat disorot pada pratinjau. Periksa lokasi temuan pada hasil evaluasi.</p>
 </section>

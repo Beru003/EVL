@@ -96,12 +96,14 @@
             @if (isset($result['semantic_findings']))
                 <section>
                     <h2>Bagian dengan Isi Serupa</h2>
-                    <p>Bagian berikut memiliki makna yang mirip dengan contoh informasi sensitif dan perlu ditinjau.</p>
-                    @forelse ($result['semantic_findings'] as $finding)
-                        <p>{{ $finding['label'] }} · Halaman/slide {{ implode(', ', $finding['pages']) }}</p>
-                    @empty
-                        <p>Tidak ditemukan bagian dengan isi serupa yang perlu ditandai.</p>
-                    @endforelse
+                    @if (empty($result['semantic_findings']))
+                        <p>Tidak ditemukan</p>
+                    @else
+                        <p>Bagian berikut memiliki makna yang mirip dengan contoh informasi sensitif dan perlu ditinjau.</p>
+                        @foreach ($result['semantic_findings'] as $finding)
+                            <p>{{ $finding['label'] }} · Halaman/slide {{ implode(', ', $finding['pages']) }}</p>
+                        @endforeach
+                    @endif
                 </section>
             @endif
             <section>

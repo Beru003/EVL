@@ -27,7 +27,7 @@
 .result-preview-help, .result-preview-legend, .result-preview-warning { font-size: 14px; }
 .result-preview-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .preview-legend-pattern, .preview-legend-context { width: 13px; height: 13px; border-radius: 3px; }
-.preview-legend-pattern { background: #ffb33d; }
+.preview-legend-pattern { background: #f5d90a; }
 .preview-legend-context { background: #58b8f1; margin-left: 8px; }
 .hasil-page .document-preview-stage { min-height: 240px; padding: 12px; }
 .hasil-page .pdf-preview, .hasil-page .ppt-preview { padding: 8px 0 0; }
@@ -35,12 +35,10 @@
 .ppt-preview .preview-highlight-frame { width: 100%; }
 .preview-highlight-frame .pdf-preview-canvas { width: 100% !important; }
 .pdf-highlight-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.preview-highlight-pattern { fill: #ffb33d; background: #ffb33d; }
+.preview-highlight-pattern { fill: #f5d90a; background: #f5d90a; }
 .preview-highlight-context { fill: #58b8f1; background: #58b8f1; }
 .pdf-highlight-overlay rect, .preview-text-highlight { opacity: .42; }
 .preview-text-highlight { position: absolute; pointer-events: none; border-radius: 2px; }
-.result-text-alternative { margin-top: 12px; font-size: 14px; }
-.result-text-alternative summary { cursor: pointer; }
 .hasil-details > section:last-child { margin-bottom: 0; }
 .hasil-section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .hasil-section-heading span { color: var(--muted); font-size: 14px; white-space: nowrap; }
