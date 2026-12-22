@@ -103,7 +103,7 @@
                     <li><span aria-hidden="true">✓</span> Informasi keuangan sensitif</li>
                     <li><span aria-hidden="true">✓</span> Skor risiko per slide</li>
                 </ul>
-                <form method="POST" action="{{ route('evaluasi.simpan') }}">
+                <form method="POST" action="{{ route('evaluasi.simpan') }}" data-evaluation-form>
                     @csrf
                     <label for="likelihood">Rencana akses dokumen</label>
                     <select id="likelihood" name="likelihood" required class="access-select">
@@ -118,6 +118,7 @@
                     @foreach ($errors->all() as $error)
                         <p role="alert" class="hasil-catatan">{{ $error }}</p>
                     @endforeach
+                    <p role="alert" class="hasil-catatan" data-evaluation-error hidden></p>
                     <button class="button wide" type="submit">Evaluasi</button>
                 </form>
                 <a class="button secondary wide" href="{{ route('unggah') }}">
@@ -129,5 +130,20 @@
             </p>
         </aside>
     </div>
+    <dialog class="evaluation-dialog" data-evaluation-dialog aria-labelledby="judul-proses"
+        aria-describedby="pesan-proses"
+        data-evaluation-process data-process-url="{{ route('evaluasi.proses') }}"
+        data-status-url="{{ route('evaluasi.status') }}" data-result-url="{{ route('hasil') }}"
+        data-status="pending" data-csrf="{{ csrf_token() }}">
+        <h2 id="judul-proses">Memproses evaluasi</h2>
+        <p>{{ $upload['original_name'] }}</p>
+        <div class="evaluation-progress">
+            <progress max="100" value="0" data-process-progress aria-label="Kemajuan evaluasi"></progress>
+            <strong data-process-percent>0%</strong>
+        </div>
+        <p id="pesan-proses" role="status" aria-live="polite" data-process-message>Menyiapkan evaluasi…</p>
+        <button class="button secondary" type="button" data-process-retry hidden>Coba lagi</button>
+        <button class="button secondary" type="button" data-process-close hidden>Kembali ke pratinjau</button>
+    </dialog>
 </main>
 @endsection

@@ -7,13 +7,14 @@ use App\Models\UploadedDocument;
 use App\Services\DocumentRiskEvaluator;
 use App\Services\EvaluationProcessing;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class EvaluasiDokumenController extends Controller
 {
-    public function simpan(Request $request, EvaluationProcessing $processing): RedirectResponse
+    public function simpan(Request $request, EvaluationProcessing $processing): RedirectResponse|JsonResponse
     {
         $document = $this->currentDocument($request);
         abort_unless($document, 404);
@@ -22,6 +23,10 @@ class EvaluasiDokumenController extends Controller
         ]);
 
         $processing->start($document, (int) $validated['likelihood']);
+
+        if ($request->expectsJson()) {
+            return response()->json(['resultUrl' => route('hasil')]);
+        }
 
         return redirect()->route('hasil');
     }

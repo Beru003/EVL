@@ -64,8 +64,9 @@ class DocumentEvaluationTest extends TestCase
         ]);
         Storage::disk('supabase')->put($document->path, DocumentFixtures::pptx('NIK 3201012301010001'));
         $this->withSession(['dokumen_unggahan_token' => $token, 'dokumen_unggahan_id' => $document->id])
-            ->post(route('evaluasi.simpan'), ['likelihood' => 2])
-            ->assertRedirect(route('hasil'));
+            ->postJson(route('evaluasi.simpan'), ['likelihood' => 2])
+            ->assertOk()
+            ->assertJson(['resultUrl' => route('hasil')]);
         $this->get(route('hasil'))->assertOk()->assertSee('Memproses Evaluasi');
         $this->postJson(route('evaluasi.proses'))->assertOk()->assertJson(['status' => 'complete']);
         $this->get(route('hasil'))->assertOk()->assertSee('NIK')->assertSee('Sedang');

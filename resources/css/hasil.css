@@ -4,6 +4,21 @@
 }
 
 [data-process-retry][hidden], .navigation-progress[hidden] { display: none; }
+.evaluation-dialog {
+    width: min(440px, calc(100% - 32px));
+    margin: auto;
+    padding: 26px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--panel);
+    color: #f5f6f8;
+    box-shadow: 0 18px 65px #0007;
+}
+.evaluation-dialog::backdrop { background: #101218a8; }
+.evaluation-dialog h2 { margin-bottom: 8px; font-size: 22px; }
+.evaluation-dialog p { overflow-wrap: anywhere; }
+.evaluation-dialog [hidden], [data-evaluation-error][hidden] { display: none; }
+.evaluation-dialog .button { margin: 8px 8px 0 0; }
 .evaluation-progress { display: flex; align-items: center; gap: 12px; margin: 18px 0; }
 .evaluation-progress progress { flex: 1; height: 14px; accent-color: #e84b30; }
 .navigation-progress {
