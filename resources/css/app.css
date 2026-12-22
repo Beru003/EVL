@@ -10,17 +10,18 @@
 
 :root {
     color-scheme: dark;
-    --panel: #100202;
-    --line: #530a06;
-    --muted: #cda09e;
+    --page-background: linear-gradient(100deg, #241216 0%, #301419 55%, #44191e 100%);
+    --panel: #281419;
+    --line: #653039;
+    --muted: #e0b5b3;
     --red: #ff140a;
 }
 body {
-    background: linear-gradient(100deg, #000, #180302 52%, #440502);
+    background: var(--page-background);
     color: #ffeded;
     font: 16px/1.55 Inter, system-ui, sans-serif;
 }
-footer { background: #0d0202; padding: 16px 3.5%; }
+footer { background: #241217; padding: 16px 3.5%; }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 nav { display: flex; align-items: center; gap: 20px; }
 a:hover { color: #ff958f; }

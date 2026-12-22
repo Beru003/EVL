@@ -1,7 +1,7 @@
 .pratinjau-page {
     min-height: calc(100vh - 118px);
     padding: 28px 3.89% 40px;
-    background: linear-gradient(90deg, #000, #1a0000 60%, #3d0000);
+    background: var(--page-background);
 }
 
 .pratinjau-breadcrumb {
@@ -50,7 +50,7 @@
 
 .pratinjau-page .viewer,
 .pratinjau-page aside section {
-    background: #0d0000;
+    background: #241217;
     border: 1px solid #650d0d;
     border-radius: 20px;
 }
@@ -58,7 +58,7 @@
 .pratinjau-page .viewer > .bar,
 .pratinjau-page .thumbs {
     min-height: 50px;
-    background: #1a0000;
+    background: #30171c;
 }
 
 .pratinjau-page .viewer > .bar {

@@ -3,7 +3,7 @@
     gap: 48px;
     min-height: 100vh;
     padding: 32px 36px 32px 0;
-    background: linear-gradient(90deg, #0d0000, #3d0000);
+    background: var(--page-background);
 }
 
 .riwayat-page > aside {
@@ -46,7 +46,7 @@
 .riwayat-sidebar-bawah p {
     padding: 16px;
     border-radius: 12px;
-    background: #1a0000;
+    background: #30171c;
     font-size: 14px;
 }
 
@@ -65,7 +65,7 @@
 
 .riwayat-page section {
     margin-bottom: 30px;
-    background: #0d0000;
+    background: #241217;
     border-color: #591010;
     border-radius: 20px;
 }
@@ -86,12 +86,12 @@
 }
 
 .riwayat-page .secondary {
-    background: #1a0000;
+    background: #30171c;
 }
 
 .riwayat-page th {
     height: 40px;
-    background: #1a0000;
+    background: #30171c;
 }
 
 .riwayat-page td {

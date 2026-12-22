@@ -1,6 +1,6 @@
 .hasil-page {
     padding: 28px 40px 32px;
-    background: linear-gradient(90deg, #000, #1a0000 60%, #3d0000);
+    background: var(--page-background);
 }
 
 .hasil-page h1 {
@@ -14,7 +14,7 @@
 }
 
 .hasil-page section {
-    background: #0d0000;
+    background: #241217;
     border-color: #3d0000;
     border-radius: 20px;
 }
@@ -62,11 +62,11 @@
     appearance: none;
     overflow: hidden;
     border-radius: 999px;
-    background: #1a0000;
+    background: #30171c;
 }
 
 .hasil-page progress::-webkit-progress-bar {
-    background: #1a0000;
+    background: #30171c;
 }
 
 .hasil-page progress::-webkit-progress-value {
@@ -76,7 +76,7 @@
 
 .hasil-page th {
     height: 40px;
-    background: #1a0000;
+    background: #30171c;
 }
 
 .hasil-page td {

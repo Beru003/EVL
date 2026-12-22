@@ -1,4 +1,7 @@
-.admin-shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 75vh; }
+.halaman-admin { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.halaman-admin > .navbar, .halaman-admin > footer { flex-shrink: 0; }
+.halaman-admin > footer { width: 100%; margin-top: auto; }
+.admin-shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); flex: 1; }
 .admin-sidebar { padding: 30px 22px; background: var(--panel); border-right: 1px solid var(--line); }
 .admin-sidebar nav { display: grid; gap: 8px; }
 .admin-sidebar nav a { padding: 11px 14px; border-radius: 10px; }

@@ -1,5 +1,5 @@
 .halaman-unggah {
-    background: linear-gradient(90deg, #000, #1a0000 60%, #3d0000);
+    background: var(--page-background);
     color: #fff0f0;
 }
 .halaman-unggah .landing {
@@ -26,7 +26,7 @@
 }
 .halaman-unggah .landing section {
     margin: 0;
-    background: #0d0000;
+    background: #241217;
     border-color: #3d0000;
 }
 .halaman-unggah .unggah-card {
@@ -56,7 +56,7 @@
     height: 40px;
     flex: none;
     border-radius: 12px;
-    background: #1a0000;
+    background: #30171c;
     color: #ff827a;
     font-size: 20px;
 }
@@ -72,14 +72,14 @@
     justify-content: center;
     gap: 18px;
     padding: 24px;
-    background: radial-gradient(50% 60% at 50% 40%, #95010140, #1a000040);
+    background: radial-gradient(50% 60% at 50% 40%, #95010140, #30171c40);
     border-color: #950101;
     transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
     cursor: pointer;
 }
 .halaman-unggah .drop.is-dragging {
     border-color: #ff827a;
-    background: radial-gradient(50% 60% at 50% 40%, #95010180, #1a000080);
+    background: radial-gradient(50% 60% at 50% 40%, #95010180, #30171c80);
     box-shadow: 0 0 0 3px #ff827a40;
 }
 .halaman-unggah .drop:focus-visible {
@@ -166,6 +166,8 @@
 .halaman-unggah .unggah-note {
     display: flex;
     gap: 14px;
+}
+.halaman-unggah .landing .unggah-note {
     margin-top: 28px;
 }
 .unggah-note .unggah-step-icon {

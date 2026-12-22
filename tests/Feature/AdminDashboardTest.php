@@ -61,7 +61,8 @@ class AdminDashboardTest extends TestCase
     {
         $admin = $this->account('admin@example.com', 'admin');
         $this->actingAs($admin)->get(route('admin.index'))->assertOk()
-            ->assertDontSee('href="'.route('unggah').'"', false)
+            ->assertSee('href="'.route('unggah').'"', false)
+            ->assertDontSee('Unggah Dokumen')
             ->assertDontSee('href="'.route('riwayat').'"', false);
         $this->get(route('riwayat'))->assertOk()->assertSee('Unggah Dokumen');
     }

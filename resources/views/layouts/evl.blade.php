@@ -6,7 +6,7 @@
     <title>@yield('judul') · EVL</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body @if (request()->routeIs('unggah')) class="halaman-unggah" @endif>
+<body @class(['halaman-unggah' => request()->routeIs('unggah'), 'halaman-admin' => request()->routeIs('admin.*')])>
     @yield('navbar')
     @yield('konten')
     @unless (request()->routeIs('masuk', 'daftar'))

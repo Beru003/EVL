@@ -1,5 +1,5 @@
 <header class="navbar">
-    <a class="navbar-brand" href="{{ route(request()->routeIs('admin.*') ? 'admin.index' : 'unggah') }}">
+    <a class="navbar-brand" href="{{ route('unggah') }}" aria-label="Evaluasi Risiko, ke halaman unggah">
         <img src="{{ asset('images/LOGO%20EVL.svg') }}" alt="" width="44" height="44">
         <span>
             EVALUASI RISIKO
