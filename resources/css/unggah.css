@@ -1,6 +1,6 @@
 .halaman-unggah {
     background: var(--page-background);
-    color: #fff0f0;
+    color: #f5f6f8;
 }
 .halaman-unggah .landing {
     padding-block: 0;
@@ -10,14 +10,14 @@
 }
 .halaman-unggah .hero small {
     padding: 5px 14px;
-    border: 1px solid #950101;
+    border: 1px solid #c92d17;
 }
 .halaman-unggah .hero h1 {
     margin: 10px 0;
     line-height: 1.35;
 }
 .halaman-unggah p {
-    color: #d4a0a0;
+    color: #b9bec8;
 }
 .halaman-unggah .hero p {
     margin: 0;
@@ -26,8 +26,8 @@
 }
 .halaman-unggah .landing section {
     margin: 0;
-    background: #241217;
-    border-color: #3d0000;
+    background: #202329;
+    border-color: #424751;
 }
 .halaman-unggah .unggah-card {
     display: grid;
@@ -56,8 +56,8 @@
     height: 40px;
     flex: none;
     border-radius: 12px;
-    background: #30171c;
-    color: #ff827a;
+    background: #2c3039;
+    color: #ff654b;
     font-size: 20px;
 }
 .unggah-card-header h2 span {
@@ -72,18 +72,18 @@
     justify-content: center;
     gap: 18px;
     padding: 24px;
-    background: radial-gradient(50% 60% at 50% 40%, #95010140, #30171c40);
-    border-color: #950101;
+    background: radial-gradient(50% 60% at 50% 40%, #c92d1740, #2c303940);
+    border-color: #c92d17;
     transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
     cursor: pointer;
 }
 .halaman-unggah .drop.is-dragging {
-    border-color: #ff827a;
-    background: radial-gradient(50% 60% at 50% 40%, #95010180, #30171c80);
-    box-shadow: 0 0 0 3px #ff827a40;
+    border-color: #ff654b;
+    background: radial-gradient(50% 60% at 50% 40%, #c92d1780, #2c303980);
+    box-shadow: 0 0 0 3px #ff654b40;
 }
 .halaman-unggah .drop:focus-visible {
-    outline: 2px solid #fff0f0;
+    outline: 2px solid #f5f6f8;
     outline-offset: 4px;
 }
 .halaman-unggah .drop .button {
@@ -105,12 +105,12 @@
 }
 .upload-error {
     margin: 12px 0 0;
-    color: #ff827a !important;
+    color: #ff654b !important;
     font-weight: 600;
 }
 .halaman-unggah .drop .icon {
     margin: 0;
-    background: #950101;
+    background: #c92d17;
 }
 .unggah-hint h2 {
     font-size: 22px;
@@ -129,16 +129,16 @@
     align-items: center;
     min-height: 46px;
     margin: 0;
-    background: #a30800;
+    background: #c92d17;
     color: #fff;
 }
 .halaman-unggah a:focus-visible {
-    outline: 2px solid #fff0f0;
+    outline: 2px solid #f5f6f8;
     outline-offset: 4px;
 }
 .halaman-unggah .steps {
     margin: 52px 0 20px;
-    color: #d4a0a0;
+    color: #b9bec8;
     font-size: 13px;
 }
 .halaman-unggah .trio {
@@ -154,7 +154,7 @@
 }
 .halaman-unggah .trio h3 span {
     margin-right: 5px;
-    color: #ff827a;
+    color: #ff654b;
     font-size: 11px;
 }
 .halaman-unggah .trio p,

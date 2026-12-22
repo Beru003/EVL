@@ -6,9 +6,9 @@
     gap: 16px;
     min-height: 68px;
     padding: 12px 48px;
-    border-bottom: 1px solid #3d0000;
-    background: #261317ed;
-    color: #fff0f0;
+    border-bottom: 1px solid #424751;
+    background: #202329f2;
+    color: #f5f6f8;
 }
 
 .navbar-brand {
@@ -27,7 +27,7 @@
 
 .navbar-subtitle {
     display: block;
-    color: #d4a0a0;
+    color: #b9bec8;
     font-size: 12px;
     font-weight: 400;
 }
@@ -50,10 +50,10 @@
     justify-content: center;
     min-height: 44px;
     padding: 8px 20px;
-    border: 1px solid #690b05;
+    border: 1px solid #8e3023;
     border-radius: 999px;
-    background: #270504;
-    color: #fff0f0;
+    background: #292d35;
+    color: #f5f6f8;
     cursor: pointer;
 }
 
@@ -63,17 +63,17 @@
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: #a30800;
+    background: #c92d17;
     color: #fff;
 }
 
 .navbar a:hover,
 .navbar-button:hover {
-    color: #ff958f;
+    color: #ff806b;
 }
 
 .navbar :focus-visible {
-    outline: 2px solid #fff0f0;
+    outline: 2px solid #f5f6f8;
     outline-offset: 4px;
 }
 

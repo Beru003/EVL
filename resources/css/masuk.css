@@ -18,7 +18,7 @@
     font-size: 40px;
     line-height: 1.5;
 }
-.masuk-slogan { font-size: 40px; line-height: 1.5; color: #ffeded; }
+.masuk-slogan { font-size: 40px; line-height: 1.5; color: #f5f6f8; }
 .masuk-pesan > p {
     max-width: 520px;
     margin: 24px 0;
@@ -31,15 +31,15 @@
     width: 260px;
     height: 260px;
     margin: 40px auto 48px;
-    border: 1px solid #95010155;
+    border: 1px solid #c92d1755;
     border-radius: 50%;
-    background: radial-gradient(circle, #ff000040, transparent 70%);
+    background: radial-gradient(circle, #ed3c2340, transparent 70%);
 }
 .masuk-ilustrasi::before {
     position: absolute;
     inset: 29px;
     content: '';
-    border: 1px solid #95010166;
+    border: 1px solid #c92d1766;
     border-radius: 50%;
 }
 .masuk-perisai {
@@ -48,22 +48,22 @@
     place-items: center;
     width: 124px;
     height: 144px;
-    border: 1px solid #580d0d;
+    border: 1px solid #62332c;
     border-radius: 32px;
-    background: #280d0d;
+    background: #2c3039;
 }
 .masuk-privasi {
     position: absolute;
     z-index: 2;
     bottom: 38px;
     left: -24px;
-    background: #281419;
+    background: #24272e;
 }
 .masuk-fitur {
     display: flex;
     flex-wrap: wrap;
     gap: 12px 24px;
-    color: #d4a0a0;
+    color: #b9bec8;
     font-size: 14px;
 }
 .masuk-fitur li {
@@ -79,7 +79,7 @@
     padding: 48px clamp(32px, 5vw, 72px);
     border: 0;
     border-radius: 28px;
-    background: #241217;
+    background: #202329;
 }
 .masuk-panel h2,
 .masuk-panel h1 {
@@ -98,14 +98,14 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    color: #d4a0a0;
+    color: #b9bec8;
     font-size: 14px;
 }
 .masuk-opsi input {
     width: 24px;
     height: 24px;
     margin: 0;
-    accent-color: #950101;
+    accent-color: #c92d17;
 }
 .masuk-panel .button {
     min-height: 52px;
@@ -127,11 +127,11 @@
 .masuk-catatan {
     margin-top: 32px;
     padding-top: 12px;
-    border-top: 1px solid #530a06;
+    border-top: 1px solid #454a55;
     font-size: 14px;
 }
 .halaman-masuk :focus-visible {
-    outline: 2px solid #fff0f0;
+    outline: 2px solid #f5f6f8;
     outline-offset: 4px;
 }
 
@@ -154,6 +154,6 @@
     background: transparent;
     cursor: pointer;
 }
-.password-toggle:hover { background: #480b08; }
+.password-toggle:hover { background: #46302c; }
 .password-toggle svg { width: 22px; height: 22px; }
 .password-toggle[hidden], .password-toggle svg[hidden] { display: none; }

@@ -6,12 +6,12 @@
 
 .pratinjau-breadcrumb {
     margin: 0;
-    color: #d4a0a0;
+    color: #b9bec8;
 }
 
 .pratinjau-breadcrumb [aria-current],
 .pratinjau-stepper [aria-current] span {
-    color: #ff827a;
+    color: #ff654b;
 }
 
 .pratinjau-stepper {
@@ -34,35 +34,35 @@
     width: 28px;
     height: 28px;
     place-items: center;
-    border: 1px solid #650d0d;
+    border: 1px solid #474c56;
     border-radius: 50%;
-    background: #230202;
+    background: #292d35;
 }
 
 .pratinjau-stepper [aria-current] {
-    color: #fff0f0;
+    color: #f5f6f8;
 }
 
 .pratinjau-stepper [aria-current] span {
-    background: #950101;
+    background: #c92d17;
     color: #fff;
 }
 
 .pratinjau-page .viewer,
 .pratinjau-page aside section {
-    background: #241217;
-    border: 1px solid #650d0d;
+    background: #202329;
+    border: 1px solid #474c56;
     border-radius: 20px;
 }
 
 .pratinjau-page .viewer > .bar,
 .pratinjau-page .thumbs {
     min-height: 50px;
-    background: #30171c;
+    background: #2c3039;
 }
 
 .pratinjau-page .viewer > .bar {
-    border-bottom: 1px solid #650d0d;
+    border-bottom: 1px solid #474c56;
 }
 
 .pratinjau-page .slide {
@@ -95,9 +95,9 @@
     min-height: 60vh;
     place-items: center;
     overflow: auto;
-    border: 1px solid #360909;
+    border: 1px solid #422723;
     border-radius: 12px;
-    background: #170909;
+    background: #1c1f25;
     padding: 16px;
 }
 
@@ -121,12 +121,12 @@
 }
 
 .ppt-preview-stage > p {
-    color: #d4a0a0;
+    color: #b9bec8;
     text-align: center;
 }
 
 .ppt-preview-stage .ppt-preview-error {
-    color: #ff827a;
+    color: #ff654b;
 }
 
 .pratinjau-page .slide h3 {
@@ -140,13 +140,13 @@
 .pratinjau-page .slide-content > strong {
     display: block;
     padding-bottom: 12px;
-    border-bottom: 1px solid #950101;
+    border-bottom: 1px solid #c92d17;
 }
 
 .pratinjau-page .thumbs {
     gap: 12px;
     padding-block: 13px 16px;
-    border-top: 1px solid #650d0d;
+    border-top: 1px solid #474c56;
 }
 
 .pratinjau-page .thumbs small {
@@ -154,18 +154,18 @@
     place-items: center;
     width: 72px;
     height: 46px;
-    border: 1px solid #650d0d;
+    border: 1px solid #474c56;
     border-radius: 4px;
 }
 
 .pratinjau-page .thumbs .selected {
-    border-color: #ff827a;
+    border-color: #ff654b;
 }
 
 .pratinjau-page aside dl {
     margin: 20px 0;
     padding: 14px 0;
-    border-block: 1px solid #360909;
+    border-block: 1px solid #422723;
     font-size: 14px;
 }
 
@@ -173,14 +173,14 @@
 .pratinjau-catatan {
     padding: 13px;
     border-radius: 12px;
-    background: #230202;
-    color: #d4a0a0;
+    background: #292d35;
+    color: #b9bec8;
     font-size: 14px;
 }
 
 .pratinjau-status strong {
     display: block;
-    color: #ff827a;
+    color: #ff654b;
 }
 
 .pratinjau-daftar {
@@ -197,11 +197,11 @@
 
 .pratinjau-page .wide:not(.secondary) {
     min-height: 52px;
-    background: #ff0000;
+    background: #ed3c23;
 }
 
 .pratinjau-page :focus-visible {
-    outline: 2px solid #fff0f0;
+    outline: 2px solid #f5f6f8;
     outline-offset: 4px;
 }
 .access-select {
@@ -209,8 +209,8 @@
     width: 100%;
     margin: .5rem 0 1rem;
     padding: .65rem;
-    border: 1px solid #79302c;
+    border: 1px solid #70483f;
     border-radius: .5rem;
-    background: #210909;
+    background: #292d35;
     color: #fff;
 }

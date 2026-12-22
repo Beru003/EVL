@@ -34,8 +34,8 @@
     display: block;
     padding: 14px;
     border-radius: 10px;
-    background: #950101;
-    color: #fff0f0;
+    background: #c92d17;
+    color: #f5f6f8;
 }
 
 .riwayat-sidebar-bawah {
@@ -46,7 +46,7 @@
 .riwayat-sidebar-bawah p {
     padding: 16px;
     border-radius: 12px;
-    background: #30171c;
+    background: #2c3039;
     font-size: 14px;
 }
 
@@ -65,8 +65,8 @@
 
 .riwayat-page section {
     margin-bottom: 30px;
-    background: #241217;
-    border-color: #591010;
+    background: #202329;
+    border-color: #555b65;
     border-radius: 20px;
 }
 
@@ -81,17 +81,17 @@
 .riwayat-page .filter-note { font-size: 14px; }
 
 .riwayat-page .button {
-    background: #950101;
-    color: #fff0f0;
+    background: #c92d17;
+    color: #f5f6f8;
 }
 
 .riwayat-page .secondary {
-    background: #30171c;
+    background: #2c3039;
 }
 
 .riwayat-page th {
     height: 40px;
-    background: #30171c;
+    background: #2c3039;
 }
 
 .riwayat-page td {
@@ -114,6 +114,6 @@
 }
 
 .riwayat-page :focus-visible {
-    outline: 2px solid #fff0f0;
+    outline: 2px solid #f5f6f8;
     outline-offset: 4px;
 }
