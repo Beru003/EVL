@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\DocumentEvaluation;
 use App\Services\DocumentRiskEvaluator;
+use App\Services\EvaluationProcessing;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
@@ -13,21 +14,27 @@ class RiwayatEvaluasiController extends Controller
     public function index(Request $request, DocumentRiskEvaluator $evaluator): View
     {
         $evaluations = DocumentEvaluation::query()
-            ->whereHas('document', fn ($query) => $query->where('user_id', $request->user()->id))
-            ->with('document')
-            ->orderByDesc('updated_at')
-            ->orderByDesc('id')
+            ->join('uploaded_files', 'uploaded_files.id', '=', 'document_evaluations.uploaded_file_id')
+            ->where('uploaded_files.user_id', $request->user()->id)
+            ->select('document_evaluations.*', 'uploaded_files.original_name as document_name', 'uploaded_files.created_at as document_uploaded_at')
+            ->orderByDesc('document_evaluations.updated_at')
+            ->orderByDesc('document_evaluations.id')
             ->paginate(10);
 
         $evaluations->getCollection()->transform(function (DocumentEvaluation $evaluation) use ($evaluator) {
-            $result = $evaluator->normalizeStoredResult($evaluation->result);
+            $result = $evaluation->result;
+            if (! isset($result['processing_status'])) {
+                $result = $evaluator->normalizeStoredResult($result);
+            }
 
             return [
                 'id' => $evaluation->id,
-                'name' => $evaluation->document->original_name,
-                'uploaded_at' => $evaluation->document->created_at,
-                'score' => $result['score'],
-                'category' => $result['category'],
+                'name' => $evaluation->document_name,
+                'uploaded_at' => \Illuminate\Support\Carbon::parse($evaluation->document_uploaded_at),
+                'score' => $result['score'] ?? null,
+                'category' => isset($result['processing_status'])
+                    ? ($result['processing_status'] === 'failed' ? 'Gagal diproses' : 'Sedang diproses')
+                    : $result['category'],
             ];
         });
 
@@ -41,12 +48,32 @@ class RiwayatEvaluasiController extends Controller
             ->with('document')
             ->findOrFail($evaluation);
 
+        if (isset($record->result['processing_status'])) {
+            return view('evaluasi.memproses', [
+                'document' => $record->document,
+                'status' => $record->result['processing_status'],
+                'processUrl' => route('riwayat.proses', $record->id),
+                'resultUrl' => route('riwayat.hasil', $record->id),
+            ]);
+        }
+
         return view('evaluasi.hasil', [
             'document' => $record->document,
             'result' => $evaluator->normalizeStoredResult($record->result),
             'evaluatedAt' => $record->updated_at,
             'fromHistory' => true,
         ]);
+    }
+
+    public function proses(Request $request, int $evaluation, EvaluationProcessing $processing)
+    {
+        $record = DocumentEvaluation::query()
+            ->whereHas('document', fn ($query) => $query->where('user_id', $request->user()->id))
+            ->with('document')
+            ->findOrFail($evaluation);
+
+        return response()->json(['status' => $processing->process($record->document)])
+            ->header('Cache-Control', 'no-store');
     }
 
     public function berkas(Request $request, int $evaluation)

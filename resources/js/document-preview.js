@@ -151,7 +151,7 @@ if (pptPreview) {
                 if (pptPreview.hasAttribute('data-highlight-preview')) {
                     const wrapper = document.createElement('div');
                     wrapper.className = 'preview-highlight-frame';
-                    wrapper.innerHTML = renderSlideToSvg(presentation, slides[slideNumber - 1]);
+                    wrapper.innerHTML = renderSlideToSvg(presentation, slides[slideNumber - 1], { textMode: 'svg' });
                     stage.replaceChildren(wrapper);
                     await new Promise((resolve) => requestAnimationFrame(resolve));
                     if (wrapper.isConnected) addSvgHighlights(wrapper, slideNumber);

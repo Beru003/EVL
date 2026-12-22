@@ -3,6 +3,22 @@
     background: var(--page-background);
 }
 
+[data-process-retry][hidden], .navigation-progress[hidden] { display: none; }
+.navigation-progress {
+    position: fixed;
+    z-index: 9999;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #f14b38, #ffb13b, transparent);
+    background-size: 200% 100%;
+    animation: navigation-progress 1s linear infinite;
+    pointer-events: none;
+}
+@keyframes navigation-progress { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .navigation-progress { animation: none; background: #f14b38; }
+}
+
 .hasil-page h1 {
     font-size: 26px;
 }

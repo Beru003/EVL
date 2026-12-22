@@ -53,6 +53,7 @@ class EvaluationHistoryTest extends TestCase
             'dokumen_unggahan_token' => $token,
             'dokumen_unggahan_id' => $document->id,
         ])->post(route('evaluasi.simpan'), ['likelihood' => 3])->assertRedirect(route('hasil'));
+        $this->postJson(route('evaluasi.proses'))->assertOk()->assertJson(['status' => 'complete']);
 
         $evaluation = DocumentEvaluation::where('uploaded_file_id', $document->id)->firstOrFail();
         $this->get(route('riwayat'))->assertOk()->assertSee('owner.pptx');
@@ -63,6 +64,7 @@ class EvaluationHistoryTest extends TestCase
         $this->actingAs($other)->get(route('riwayat'))->assertOk()->assertDontSee('owner.pptx');
         $this->get(route('riwayat.hasil', $evaluation->id))->assertNotFound();
         $this->get(route('riwayat.berkas', $evaluation->id))->assertNotFound();
+        $this->postJson(route('riwayat.proses', $evaluation->id))->assertNotFound();
         $this->post(route('riwayat.ulang', $evaluation->id))->assertNotFound();
         $this->get(route('hasil'))->assertRedirect(route('unggah'));
     }

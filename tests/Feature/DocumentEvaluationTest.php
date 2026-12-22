@@ -66,6 +66,8 @@ class DocumentEvaluationTest extends TestCase
         $this->withSession(['dokumen_unggahan_token' => $token, 'dokumen_unggahan_id' => $document->id])
             ->post(route('evaluasi.simpan'), ['likelihood' => 2])
             ->assertRedirect(route('hasil'));
+        $this->get(route('hasil'))->assertOk()->assertSee('Memproses Evaluasi');
+        $this->postJson(route('evaluasi.proses'))->assertOk()->assertJson(['status' => 'complete']);
         $this->get(route('hasil'))->assertOk()->assertSee('NIK')->assertSee('Sedang');
         $evaluation = DocumentEvaluation::firstOrFail();
         $this->assertSame(32, $evaluation->result['score']);
@@ -76,5 +78,28 @@ class DocumentEvaluationTest extends TestCase
     public function test_likelihood_is_required_and_session_must_own_document(): void
     {
         $this->post(route('evaluasi.simpan'), ['likelihood' => 2])->assertNotFound();
+    }
+
+    public function test_start_does_not_download_the_document_and_active_work_is_not_duplicated(): void
+    {
+        $token = '00000000-0000-4000-8000-000000000002';
+        $document = UploadedDocument::create([
+            'session_token' => $token,
+            'original_name' => 'pending.pptx',
+            'path' => 'uploads/not-yet-available.pptx',
+            'extension' => 'pptx',
+            'mime_type' => 'application/octet-stream',
+            'size' => 100,
+        ]);
+        $this->withSession(['dokumen_unggahan_token' => $token, 'dokumen_unggahan_id' => $document->id])
+            ->post(route('evaluasi.simpan'), ['likelihood' => 2])
+            ->assertRedirect(route('hasil'));
+        $evaluation = DocumentEvaluation::firstOrFail();
+        $this->assertSame('pending', $evaluation->result['processing_status']);
+        $evaluation->update(['result' => array_merge($evaluation->result, [
+            'processing_status' => 'processing', 'started_at' => now()->timestamp,
+        ])]);
+        $this->postJson(route('evaluasi.proses'))->assertJson(['status' => 'processing']);
+        $this->get(route('hasil'))->assertOk()->assertSee('Memproses Evaluasi');
     }
 }

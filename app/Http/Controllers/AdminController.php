@@ -16,10 +16,16 @@ class AdminController extends Controller
 {
     public function index(): View
     {
+        $counts = DB::query()
+            ->selectSub(User::where('role', 'user')->selectRaw('count(*)'), 'users')
+            ->selectSub(DocumentEvaluation::query()->selectRaw('count(*)'), 'evaluations')
+            ->selectSub(RiskParameter::where('is_active', true)->selectRaw('count(*)'), 'parameters')
+            ->first();
+
         return view('admin.index', [
-            'userCount' => User::where('role', 'user')->count(),
-            'evaluationCount' => DocumentEvaluation::count(),
-            'activeParameters' => RiskParameter::where('is_active', true)->count(),
+            'userCount' => $counts->users,
+            'evaluationCount' => $counts->evaluations,
+            'activeParameters' => $counts->parameters,
             'logs' => AdminActivityLog::latest('id')->limit(10)->get(),
         ]);
     }

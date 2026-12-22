@@ -51,7 +51,7 @@
                                 <tr>
                                     <td>{{ $evaluation['name'] }}</td>
                                     <td>{{ $evaluation['uploaded_at']->format('d/m/Y H:i') }}</td>
-                                    <td>{{ $evaluation['score'] }}/100</td>
+                                    <td>{{ $evaluation['score'] === null ? '—' : $evaluation['score'].'/100' }}</td>
                                     <td><small class="risiko-{{ strtolower($evaluation['category']) }}">{{ $evaluation['category'] }}</small></td>
                                     <td><a href="{{ route('riwayat.hasil', $evaluation['id']) }}">Lihat hasil</a></td>
                                 </tr>

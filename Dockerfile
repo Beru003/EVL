@@ -1,7 +1,7 @@
 FROM dunglas/frankenphp:1-php8.4-bookworm AS php-base
 
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
-    && install-php-extensions pdo_pgsql zip
+    && install-php-extensions pdo_pgsql zip opcache
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libreoffice-impress \
@@ -51,6 +51,8 @@ COPY Caddyfile /etc/frankenphp/Caddyfile
 RUN mkdir -p /tmp/laravel/views \
     && mkdir -p bootstrap/cache storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs \
     && php artisan package:discover --ansi \
+    && php artisan route:cache \
+    && php artisan view:cache \
     && chown -R www-data:www-data /app /tmp/laravel
 
 USER www-data

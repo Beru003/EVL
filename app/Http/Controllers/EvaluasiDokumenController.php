@@ -5,18 +5,15 @@ namespace App\Http\Controllers;
 use App\Models\DocumentEvaluation;
 use App\Models\UploadedDocument;
 use App\Services\DocumentRiskEvaluator;
-use App\Services\AiDocumentEvaluation;
-use App\Services\DocumentTextExtractor;
+use App\Services\EvaluationProcessing;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
-use Throwable;
 
 class EvaluasiDokumenController extends Controller
 {
-    public function simpan(Request $request, DocumentTextExtractor $extractor, DocumentRiskEvaluator $evaluator, AiDocumentEvaluation $ai): RedirectResponse
+    public function simpan(Request $request, EvaluationProcessing $processing): RedirectResponse
     {
         $document = $this->currentDocument($request);
         abort_unless($document, 404);
@@ -24,27 +21,18 @@ class EvaluasiDokumenController extends Controller
             'likelihood' => ['required', 'integer', Rule::in(array_keys(config('evaluasi.access')))],
         ]);
 
-        try {
-            $bytes = Storage::disk('supabase')->get($document->path);
-            if ($bytes === null) {
-                throw new \RuntimeException('Dokumen tidak ditemukan di penyimpanan.');
-            }
-            $pages = $extractor->extract($bytes, $document->extension);
-            $result = $evaluator->evaluate($pages, (int) $validated['likelihood']);
-            $result = $ai->enrich($result, $pages);
-            DocumentEvaluation::updateOrCreate(
-                ['uploaded_file_id' => $document->id],
-                ['result' => $result],
-            );
-        } catch (Throwable $exception) {
-            report($exception);
-
-            return back()->withErrors([
-                'evaluasi' => 'Evaluasi gagal. Pastikan dokumen berisi teks yang dapat dibaca dan layanan pemrosesan tersedia.',
-            ])->withInput();
-        }
+        $processing->start($document, (int) $validated['likelihood']);
 
         return redirect()->route('hasil');
+    }
+
+    public function proses(Request $request, EvaluationProcessing $processing)
+    {
+        $document = $this->currentDocument($request);
+        abort_unless($document, 404);
+
+        return response()->json(['status' => $processing->process($document)])
+            ->header('Cache-Control', 'no-store');
     }
 
     public function hasil(Request $request, DocumentRiskEvaluator $evaluator): View|RedirectResponse
@@ -56,6 +44,15 @@ class EvaluasiDokumenController extends Controller
         $evaluation = DocumentEvaluation::where('uploaded_file_id', $document->id)->first();
         if (! $evaluation) {
             return redirect()->route('pratinjau');
+        }
+
+        if (isset($evaluation->result['processing_status'])) {
+            return view('evaluasi.memproses', [
+                'document' => $document,
+                'status' => $evaluation->result['processing_status'],
+                'processUrl' => route('evaluasi.proses'),
+                'resultUrl' => route('hasil'),
+            ]);
         }
 
         return view('evaluasi.hasil', [

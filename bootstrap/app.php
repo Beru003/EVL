@@ -11,6 +11,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        $middleware->prepend(\App\Http\Middleware\RequestTiming::class);
         $middleware->trustProxies(at: '*');
         $middleware->web(append: [\App\Http\Middleware\EnsureAccountActive::class]);
         $middleware->redirectGuestsTo(fn () => route('masuk'));

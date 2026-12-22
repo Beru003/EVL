@@ -17,6 +17,8 @@ document.querySelectorAll('[data-password-field]').forEach((field) => {
 });
 
 import './document-preview';
+import './evaluation-processing';
+import './navigation-progress';
 
 const uploadForm = document.querySelector('#form-unggah');
 

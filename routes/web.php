@@ -14,6 +14,7 @@ Route::post('/unggah', [UnggahDokumenController::class, 'simpan'])->name('unggah
 Route::get('/unggah/berkas', [UnggahDokumenController::class, 'berkas'])->name('unggah.berkas');
 Route::get('/pratinjau', [UnggahDokumenController::class, 'pratinjau'])->name('pratinjau');
 Route::post('/evaluasi', [EvaluasiDokumenController::class, 'simpan'])->middleware('throttle:10,1')->name('evaluasi.simpan');
+Route::post('/evaluasi/proses', [EvaluasiDokumenController::class, 'proses'])->name('evaluasi.proses');
 Route::get('/hasil', [EvaluasiDokumenController::class, 'hasil'])->name('hasil');
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/riwayat', [RiwayatEvaluasiController::class, 'index'])->name('riwayat');
@@ -23,6 +24,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->whereNumber('evaluation')->name('riwayat.berkas');
     Route::post('/riwayat/{evaluation}/ulang', [RiwayatEvaluasiController::class, 'ulang'])
         ->whereNumber('evaluation')->name('riwayat.ulang');
+    Route::post('/riwayat/{evaluation}/proses', [RiwayatEvaluasiController::class, 'proses'])
+        ->whereNumber('evaluation')->name('riwayat.proses');
 });
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified', 'can:access-admin'])->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('index');

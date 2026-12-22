@@ -109,24 +109,68 @@ export function addSvgHighlights(wrapper, page) {
     const svg = wrapper.querySelector('svg');
     if (!svg) return;
     const nodes = [];
+    const positions = [];
     for (const text of svg.querySelectorAll('text')) {
         const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
-        while (walker.nextNode()) nodes.push(walker.currentNode);
+        let offset = 0;
+        while (walker.nextNode()) {
+            const node = walker.currentNode;
+            nodes.push(node);
+            positions.push({ text, offset });
+            offset += node.textContent.length;
+        }
     }
     const targets = previewTargets(page);
     const { ranges, unmatched } = findHighlights(nodes.map((node) => node.textContent), targets.semantic, targets.types);
     showHighlightWarning(unmatched);
-    const bounds = wrapper.getBoundingClientRect();
-    for (const range of ranges) {
-        const selection = document.createRange();
-        selection.setStart(nodes[range.index], range.start);
-        selection.setEnd(nodes[range.index], range.end);
-        for (const box of selection.getClientRects()) {
-            if (!box.width || !box.height) continue;
+
+    // SVG text nodes do not reliably expose HTML Range rectangles. Measure
+    // characters using the SVG text API and project them into the preview.
+    const paint = () => {
+        wrapper.querySelectorAll('.preview-text-highlight').forEach((element) => element.remove());
+        const bounds = wrapper.getBoundingClientRect();
+        let painted = 0;
+        for (const range of ranges) {
+            const { text, offset } = positions[range.index];
+            const matrix = text.getScreenCTM();
+            if (!matrix || typeof text.getExtentOfChar !== 'function') continue;
+            const points = [];
+            const end = Math.min(offset + range.end, text.getNumberOfChars());
+            for (let i = offset + range.start; i < end; i++) {
+                try {
+                    const box = text.getExtentOfChar(i);
+                    if (!box.width || !box.height) continue;
+                    for (const [x, y] of [[box.x, box.y], [box.x + box.width, box.y], [box.x, box.y + box.height], [box.x + box.width, box.y + box.height]]) {
+                        points.push(new DOMPoint(x, y).matrixTransform(matrix));
+                    }
+                } catch {
+                    // Some renderers omit non-rendered characters.
+                }
+            }
+            if (!points.length) continue;
+            const left = Math.min(...points.map((point) => point.x));
+            const right = Math.max(...points.map((point) => point.x));
+            const top = Math.min(...points.map((point) => point.y));
+            const bottom = Math.max(...points.map((point) => point.y));
+            if (right <= left || bottom <= top) continue;
             const highlight = document.createElement('span');
             highlight.className = `preview-text-highlight preview-highlight-${range.kind}`;
-            Object.assign(highlight.style, { left: `${box.left - bounds.left}px`, top: `${box.top - bounds.top}px`, width: `${box.width}px`, height: `${box.height}px` });
+            highlight.setAttribute('aria-hidden', 'true');
+            Object.assign(highlight.style, { left: `${left - bounds.left}px`, top: `${top - bounds.top}px`, width: `${right - left}px`, height: `${bottom - top}px` });
             wrapper.append(highlight);
+            painted++;
         }
+        if (ranges.length && !painted) showHighlightWarning(true);
+    };
+    paint();
+    if (ranges.length && typeof ResizeObserver !== 'undefined') {
+        const observer = new ResizeObserver(() => {
+            if (!wrapper.isConnected) {
+                observer.disconnect();
+                return;
+            }
+            paint();
+        });
+        observer.observe(wrapper);
     }
 }
