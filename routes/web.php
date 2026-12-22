@@ -19,6 +19,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/riwayat', [RiwayatEvaluasiController::class, 'index'])->name('riwayat');
     Route::get('/riwayat/{evaluation}', [RiwayatEvaluasiController::class, 'show'])
         ->whereNumber('evaluation')->name('riwayat.hasil');
+    Route::get('/riwayat/{evaluation}/berkas', [RiwayatEvaluasiController::class, 'berkas'])
+        ->whereNumber('evaluation')->name('riwayat.berkas');
+    Route::post('/riwayat/{evaluation}/ulang', [RiwayatEvaluasiController::class, 'ulang'])
+        ->whereNumber('evaluation')->name('riwayat.ulang');
 });
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified', 'can:access-admin'])->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('index');

@@ -47,12 +47,12 @@
                     class="ppt-preview"
                     id="ppt-preview"
                     data-file-url="{{ route('unggah.berkas') }}"
-                    aria-label="Pratinjau salindia {{ $upload['original_name'] }}"
+                    aria-label="Pratinjau slide {{ $upload['original_name'] }}"
                 >
-                    <div class="document-preview-toolbar" aria-label="Navigasi salindia">
-                        <button class="button secondary" type="button" data-slide-previous disabled aria-label="Salindia sebelumnya">←</button>
+                    <div class="document-preview-toolbar" aria-label="Navigasi slide">
+                        <button class="button secondary" type="button" data-slide-previous disabled aria-label="Slide sebelumnya">←</button>
                         <span data-slide-position aria-live="polite">Memuat pratinjau…</span>
-                        <button class="button secondary" type="button" data-slide-next disabled aria-label="Salindia berikutnya">→</button>
+                        <button class="button secondary" type="button" data-slide-next disabled aria-label="Slide berikutnya">→</button>
                     </div>
                     <div class="document-preview-stage ppt-preview-stage" data-slide-stage aria-live="polite">
                         <p>Memuat pratinjau presentasi…</p>
@@ -82,7 +82,7 @@
                         </div>
                     @endforeach
                     <div>
-                        <dt>{{ $upload['extension'] === 'pdf' ? 'Jumlah halaman' : 'Jumlah salindia' }}</dt>
+                        <dt>{{ $upload['extension'] === 'pdf' ? 'Jumlah halaman' : 'Jumlah slide' }}</dt>
                         <dd data-slide-count>Memuat…</dd>
                     </div>
                 </dl>
@@ -101,7 +101,7 @@
                 <ul class="pratinjau-daftar">
                     <li><span aria-hidden="true">✓</span> Informasi pribadi</li>
                     <li><span aria-hidden="true">✓</span> Informasi keuangan sensitif</li>
-                    <li><span aria-hidden="true">✓</span> Skor risiko per salindia</li>
+                    <li><span aria-hidden="true">✓</span> Skor risiko per slide</li>
                 </ul>
                 <form method="POST" action="{{ route('evaluasi.simpan') }}">
                     @csrf

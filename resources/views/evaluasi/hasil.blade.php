@@ -15,8 +15,19 @@
             <h1>Hasil Evaluasi</h1>
             <p>{{ $document->original_name }} · {{ $evaluatedAt->format('d/m/Y H:i') }}</p>
         </div>
-        <a class="button secondary" href="{{ route('unggah') }}">Unggah Dokumen Baru</a>
+        @if ($fromHistory ?? false)
+            <form method="POST" action="{{ route('riwayat.ulang', request()->route('evaluation')) }}">
+                @csrf
+                <button class="button secondary" type="submit">Evaluasi Ulang</button>
+            </form>
+        @else
+            <a class="button secondary" href="{{ route('pratinjau') }}">Evaluasi Ulang</a>
+        @endif
     </div>
+    <div class="hasil-workspace">
+    @include('components.result-document-preview', [
+        'previewUrl' => ($fromHistory ?? false) ? route('riwayat.berkas', request()->route('evaluation')) : route('unggah.berkas'),
+    ])
     <div class="result">
         <section>
             <h2>Ringkasan Risiko</h2>
@@ -25,70 +36,72 @@
                 <div>
                     <p>Kategori</p>
                     <strong>{{ $result['category'] }}</strong>
-                    <p>Rencana akses {{ $result['likelihood'] }} — {{ $result['access_label'] }}</p>
+                    <p>Rencana akses: {{ $result['access_label'] }}</p>
                 </div>
             </div>
+            <div class="risk-scale">
+                <div class="risk-track" role="meter" tabindex="0" aria-label="Skor risiko" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $result['score'] }}" aria-valuetext="{{ $result['score'] }} persen, {{ $result['category'] }}" style="--risk-position: {{ $result['score'] }}%">
+                    <span class="risk-marker" aria-hidden="true"></span>
+                    <span class="risk-tooltip" aria-hidden="true">{{ $result['score'] }}%</span>
+                </div>
+                <div class="risk-labels" aria-hidden="true"><span>Rendah</span><span>Sedang</span><span>Tinggi</span></div>
+            </div>
             @if (isset($result['semantic_score']))
-                <p>Skor regex {{ $result['regex_score'] }} + skor semantik {{ $result['semantic_score'] }}, dibatasi maksimum {{ $result['score_max'] }}.</p>
+                <p>Skor mempertimbangkan data sensitif dan kemiripan isi dokumen.</p>
             @else
-                <p>Skor tertinggi jenis regex. Skor dasar {{ $result['raw_score'] }}/{{ $result['raw_max'] }} dikonversi ke skala {{ $result['score_max'] }}.</p>
+                <p>Skor berdasarkan data sensitif yang ditemukan dan rencana akses dokumen.</p>
             @endif
             @if (($result['ai_status'] ?? null) === 'analysis_unavailable')
-                <p role="alert" class="hasil-catatan">Analisis semantik belum selesai. Skor ini hanya mencakup regex dan belum lengkap.</p>
+                <p role="alert" class="hasil-catatan">Pemeriksaan kemiripan isi belum selesai. Skor ini mencakup data sensitif yang terdeteksi langsung.</p>
             @endif
-            <p class="hasil-catatan">Aturan prototipe untuk demonstrasi. Bobot dan ambang masih memerlukan validasi.</p>
+            <p class="hasil-catatan">Skor membantu menentukan bagian yang perlu ditinjau sebelum dokumen dibagikan.</p>
         </section>
-        <div>
+        <div class="hasil-details">
             <section>
-                <h2>Informasi Sensitif yang Ditemukan</h2>
+                <div class="hasil-section-heading">
+                    <h2>Informasi Sensitif yang Ditemukan</h2>
+                    <span>{{ count($result['findings']) }} jenis</span>
+                </div>
                 @if (count($result['findings']))
                     <div class="table-scroll" tabindex="0" role="region" aria-label="Temuan sensitif">
                         <table>
-                            <thead><tr><th>Jenis</th><th>Unik</th><th>Halaman / salindia</th><th>Dampak</th><th>Skor /{{ $result['score_max'] }}</th></tr></thead>
+                            <thead><tr><th>Jenis informasi</th><th>Temuan</th><th>Lokasi</th><th>Tingkat</th></tr></thead>
                             <tbody>
                             @foreach ($result['findings'] as $finding)
                                 <tr>
                                     <td>{{ $finding['label'] }}</td>
                                     <td>{{ $finding['unique_count'] }}</td>
                                     <td>{{ implode(', ', $finding['pages']) }}</td>
-                                    <td>{{ $finding['impact'] }}</td>
-                                    <td>{{ $finding['score'] }}</td>
+                                    <td>
+                                        @php
+                                            $findingLevel = 'Tidak ada temuan';
+                                            foreach (config('evaluasi.categories') as $range) {
+                                                if ($finding['score'] > 0 && $finding['score'] <= $range['max']) {
+                                                    $findingLevel = $range['label'];
+                                                    break;
+                                                }
+                                            }
+                                        @endphp
+                                        {{ $findingLevel }}
+                                    </td>
                                 </tr>
                             @endforeach
                             </tbody>
                         </table>
                     </div>
                 @else
-                    <p>Belum ditemukan pola yang cocok dengan aturan regex. Pemeriksaan manual tetap diperlukan.</p>
+                    <p>Belum ditemukan data sensitif yang dikenali secara langsung. Tetap periksa dokumen sebelum membagikannya.</p>
                 @endif
             </section>
             @if (isset($result['semantic_findings']))
                 <section>
-                    <h2>Temuan Semantik</h2>
-                    <p>Ambang cosine {{ number_format($result['semantic_threshold'], 2, ',', '.') }}. Kemiripan menunjukkan konteks yang perlu ditinjau.</p>
+                    <h2>Bagian dengan Isi Serupa</h2>
+                    <p>Bagian berikut memiliki makna yang mirip dengan contoh informasi sensitif dan perlu ditinjau.</p>
                     @forelse ($result['semantic_findings'] as $finding)
-                        <p>{{ $finding['label'] }} · Kemiripan {{ number_format($finding['similarity'], 4, ',', '.') }} · Halaman {{ implode(', ', $finding['pages']) }} · Skor {{ $finding['score'] }}</p>
+                        <p>{{ $finding['label'] }} · Halaman/slide {{ implode(', ', $finding['pages']) }}</p>
                     @empty
-                        <p>Tidak ada referensi yang mencapai ambang.</p>
+                        <p>Tidak ditemukan bagian dengan isi serupa yang perlu ditandai.</p>
                     @endforelse
-                </section>
-            @endif
-            @if (count($result['preview']))
-                <section>
-                    <h2>Teks Tersorot</h2>
-                    <p>Hasil ekstraksi teks per halaman atau salindia. Temuan disamarkan.</p>
-                    @foreach ($result['preview'] as $page => $segments)
-                        <details class="text-preview">
-                            <summary>Halaman / salindia {{ $page }}</summary>
-                            <p>@foreach ($segments as $segment)
-                                @if (isset($segment['type']))
-                                    <mark title="{{ $segment['type'] }}">{{ $segment['text'] }}</mark>
-                                @else
-                                    {{ $segment['text'] }}
-                                @endif
-                            @endforeach</p>
-                        </details>
-                    @endforeach
                 </section>
             @endif
             <section>
@@ -104,12 +117,12 @@
                 @else
                 <ul class="hasil-rekomendasi">
                     @forelse ($result['findings'] as $finding)
-                        <li>Tinjau {{ $finding['label'] }} pada halaman atau salindia {{ implode(', ', $finding['pages']) }}. Samarkan atau hapus jika tidak diperlukan oleh penerima.</li>
+                        <li>Tinjau {{ $finding['label'] }} pada halaman/slide {{ implode(', ', $finding['pages']) }}. Samarkan atau hapus jika tidak diperlukan oleh penerima.</li>
                     @empty
                         <li>Tinjau dokumen secara manual sebelum dibagikan.</li>
                     @endforelse
                 </ul>
-                <p class="hasil-catatan">Rekomendasi berbasis aturan.
+                <p class="hasil-catatan">Saran berdasarkan temuan dokumen.
                     @if (($result['ai_status'] ?? null) === 'recommendation_unavailable')
                         Rekomendasi AI belum tersedia.
                     @endif
@@ -117,6 +130,7 @@
                 @endif
             </section>
         </div>
+    </div>
     </div>
 </main>
 @endsection

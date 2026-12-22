@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\DocumentEvaluation;
 use App\Services\DocumentRiskEvaluator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class RiwayatEvaluasiController extends Controller
@@ -46,5 +47,40 @@ class RiwayatEvaluasiController extends Controller
             'evaluatedAt' => $record->updated_at,
             'fromHistory' => true,
         ]);
+    }
+
+    public function berkas(Request $request, int $evaluation)
+    {
+        $record = DocumentEvaluation::query()
+            ->whereHas('document', fn ($query) => $query->where('user_id', $request->user()->id))
+            ->with('document')
+            ->findOrFail($evaluation);
+        $document = $record->document;
+        $contentType = match ($document->extension) {
+            'pdf' => 'application/pdf',
+            'ppt' => 'application/vnd.ms-powerpoint',
+            'pptx' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+            default => abort(404),
+        };
+
+        return Storage::disk('supabase')->response($document->path, $document->original_name, [
+            'Content-Type' => $contentType,
+            'Cache-Control' => 'private, no-store',
+            'X-Content-Type-Options' => 'nosniff',
+        ], $document->extension === 'pdf' ? 'inline' : 'attachment');
+    }
+
+    public function ulang(Request $request, int $evaluation)
+    {
+        $record = DocumentEvaluation::query()
+            ->whereHas('document', fn ($query) => $query->where('user_id', $request->user()->id))
+            ->with('document')
+            ->findOrFail($evaluation);
+        $request->session()->put([
+            'dokumen_unggahan_id' => $record->document->id,
+            'dokumen_unggahan_token' => $record->document->session_token,
+        ]);
+
+        return redirect()->route('pratinjau');
     }
 }

@@ -8,9 +8,88 @@
 }
 
 .hasil-page .result {
-    grid-template-columns: minmax(0, 520fr) minmax(0, 816fr);
+    display: block;
+    margin: 0;
+}
+
+.hasil-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
     gap: 24px;
     margin-top: 24px;
+}
+
+.hasil-page .result-document { min-width: 0; padding: 18px; }
+.result-document-header { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.result-document-header h2 { margin: 0; }
+.result-document-header p { overflow-wrap: anywhere; }
+.result-preview-help, .result-preview-legend, .result-preview-warning { font-size: 14px; }
+.result-preview-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.preview-legend-pattern, .preview-legend-context { width: 13px; height: 13px; border-radius: 3px; }
+.preview-legend-pattern { background: #ffb33d; }
+.preview-legend-context { background: #58b8f1; margin-left: 8px; }
+.hasil-page .document-preview-stage { min-height: 240px; padding: 12px; }
+.hasil-page .pdf-preview, .hasil-page .ppt-preview { padding: 8px 0 0; }
+.preview-highlight-frame { position: relative; max-width: 100%; line-height: 0; }
+.ppt-preview .preview-highlight-frame { width: 100%; }
+.preview-highlight-frame .pdf-preview-canvas { width: 100% !important; }
+.pdf-highlight-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.preview-highlight-pattern { fill: #ffb33d; background: #ffb33d; }
+.preview-highlight-context { fill: #58b8f1; background: #58b8f1; }
+.pdf-highlight-overlay rect, .preview-text-highlight { opacity: .42; }
+.preview-text-highlight { position: absolute; pointer-events: none; border-radius: 2px; }
+.result-text-alternative { margin-top: 12px; font-size: 14px; }
+.result-text-alternative summary { cursor: pointer; }
+.hasil-details > section:last-child { margin-bottom: 0; }
+.hasil-section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.hasil-section-heading span { color: var(--muted); font-size: 14px; white-space: nowrap; }
+
+.risk-scale { margin: 22px 0; padding-top: 14px; }
+.risk-track {
+    position: relative;
+    height: 12px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #56b982 0%, #e9bc45 40%, #ed792e 68%, #d93426 100%);
+    cursor: help;
+}
+.risk-track:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+.risk-marker {
+    position: absolute;
+    left: clamp(7px, var(--risk-position), calc(100% - 7px));
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    border: 3px solid #292d35;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px #fff;
+}
+.risk-tooltip {
+    position: absolute;
+    left: clamp(24px, var(--risk-position), calc(100% - 24px));
+    bottom: calc(100% + 10px);
+    transform: translateX(-50%);
+    padding: 4px 9px;
+    border: 1px solid #555b65;
+    border-radius: 6px;
+    background: #17191e;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+}
+.risk-track:hover .risk-tooltip, .risk-track:focus .risk-tooltip { opacity: 1; }
+.risk-labels { display: flex; justify-content: space-between; margin-top: 10px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 900px) {
+    .hasil-workspace { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+    .hasil-page { padding: 20px 16px; }
+    .hasil-page .result-document { padding: 12px; }
 }
 
 .hasil-page section {

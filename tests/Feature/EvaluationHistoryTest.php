@@ -57,8 +57,13 @@ class EvaluationHistoryTest extends TestCase
         $evaluation = DocumentEvaluation::where('uploaded_file_id', $document->id)->firstOrFail();
         $this->get(route('riwayat'))->assertOk()->assertSee('owner.pptx');
         $this->get(route('riwayat.hasil', $evaluation->id))->assertOk()->assertSee('owner.pptx');
+        $this->get(route('riwayat.berkas', $evaluation->id))->assertOk()
+            ->assertHeader('X-Content-Type-Options', 'nosniff');
+        $this->post(route('riwayat.ulang', $evaluation->id))->assertRedirect(route('pratinjau'));
         $this->actingAs($other)->get(route('riwayat'))->assertOk()->assertDontSee('owner.pptx');
         $this->get(route('riwayat.hasil', $evaluation->id))->assertNotFound();
+        $this->get(route('riwayat.berkas', $evaluation->id))->assertNotFound();
+        $this->post(route('riwayat.ulang', $evaluation->id))->assertNotFound();
         $this->get(route('hasil'))->assertRedirect(route('unggah'));
     }
 
@@ -77,5 +82,6 @@ class EvaluationHistoryTest extends TestCase
     {
         $this->get(route('riwayat'))->assertRedirect(route('masuk'));
         $this->get(route('riwayat.hasil', 1))->assertRedirect(route('masuk'));
+        $this->get(route('riwayat.berkas', 1))->assertRedirect(route('masuk'));
     }
 }
