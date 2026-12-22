@@ -71,6 +71,24 @@ class AuthTest extends TestCase
         $this->get(route('riwayat'))->assertRedirect(route('masuk'));
     }
 
+    public function test_cookie_sessions_are_revoked_when_the_user_logs_out(): void
+    {
+        config(['session.driver' => 'cookie']);
+        $user = User::create(['name' => 'Demo', 'email' => 'cookie@example.com', 'password' => 'password123']);
+        $user->forceFill(['email_verified_at' => now()])->save();
+
+        $this->post(route('masuk.proses'), ['email' => $user->email, 'password' => 'password123'])
+            ->assertRedirect(route('unggah'));
+        $token = $user->fresh()->getRememberToken();
+        $this->assertNotEmpty($token);
+        $hash = hash('sha256', $token);
+        $this->post(route('keluar'))->assertRedirect(route('unggah'));
+        $this->assertNotSame($token, $user->fresh()->getRememberToken());
+
+        $this->actingAs($user->fresh())->withSession(['account_session_hash' => $hash])
+            ->get(route('riwayat'))->assertRedirect(route('masuk'));
+    }
+
     public function test_invalid_signature_cannot_verify_email(): void
     {
         $user = User::create(['name' => 'Demo', 'email' => 'demo@example.com', 'password' => 'password123']);

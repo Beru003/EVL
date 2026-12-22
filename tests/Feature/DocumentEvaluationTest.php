@@ -96,6 +96,7 @@ class DocumentEvaluationTest extends TestCase
             ->assertRedirect(route('hasil'));
         $evaluation = DocumentEvaluation::firstOrFail();
         $this->assertSame('pending', $evaluation->result['processing_status']);
+        $this->getJson(route('evaluasi.status'))->assertOk()->assertJson(['status' => 'pending', 'progress' => 0]);
         $evaluation->update(['result' => array_merge($evaluation->result, [
             'processing_status' => 'processing', 'started_at' => now()->timestamp,
         ])]);

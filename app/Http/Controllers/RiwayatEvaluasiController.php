@@ -53,6 +53,7 @@ class RiwayatEvaluasiController extends Controller
                 'document' => $record->document,
                 'status' => $record->result['processing_status'],
                 'processUrl' => route('riwayat.proses', $record->id),
+                'statusUrl' => route('riwayat.status', $record->id),
                 'resultUrl' => route('riwayat.hasil', $record->id),
             ]);
         }
@@ -74,6 +75,16 @@ class RiwayatEvaluasiController extends Controller
 
         return response()->json(['status' => $processing->process($record->document)])
             ->header('Cache-Control', 'no-store');
+    }
+
+    public function status(Request $request, int $evaluation, EvaluationProcessing $processing)
+    {
+        $record = DocumentEvaluation::query()
+            ->whereHas('document', fn ($query) => $query->where('user_id', $request->user()->id))
+            ->with('document')
+            ->findOrFail($evaluation);
+
+        return response()->json($processing->status($record->document))->header('Cache-Control', 'no-store');
     }
 
     public function berkas(Request $request, int $evaluation)

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Services\CookieSessionRevocation;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -22,7 +23,7 @@ class GoogleAuthController extends Controller
         return Socialite::driver('google')->redirect();
     }
 
-    public function callback(): RedirectResponse
+    public function callback(CookieSessionRevocation $sessions): RedirectResponse
     {
         if (! $this->configured()) {
             return redirect()->route('masuk')->withErrors(['google' => 'Login Google belum dikonfigurasi.']);
@@ -60,6 +61,7 @@ class GoogleAuthController extends Controller
             }
             Auth::login($user);
             request()->session()->regenerate();
+            $sessions->establish(request(), $user);
 
             return redirect()->intended(route('unggah'));
         } catch (Throwable $exception) {

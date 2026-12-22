@@ -12,7 +12,7 @@ class AiDocumentEvaluation
         private OpenAiClient $client,
     ) {}
 
-    public function enrich(array $result, array $pages): array
+    public function enrich(array $result, array $pages, ?callable $onAnalysisComplete = null): array
     {
         if (! config('evaluasi.ai_enabled') || ! config('services.openai.key')) {
             $result['ai_status'] = 'disabled';
@@ -51,6 +51,9 @@ class AiDocumentEvaluation
             return $baseResult;
         }
 
+        if ($onAnalysisComplete !== null) {
+            $onAnalysisComplete();
+        }
         try {
             $summary = [
                 'score' => $result['score'], 'category' => $result['category'],

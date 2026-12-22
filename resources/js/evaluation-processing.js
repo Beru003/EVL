@@ -3,49 +3,79 @@ const panel = document.querySelector('[data-evaluation-process]');
 if (panel) {
     const message = panel.querySelector('[data-process-message]');
     const retry = panel.querySelector('[data-process-retry]');
-    let running = false;
+    const progress = panel.querySelector('[data-process-progress]');
+    const percent = panel.querySelector('[data-process-percent]');
+    let submitting = false;
+    let stopped = false;
     let failures = 0;
+    let submissionFailures = 0;
+    let timer;
 
-    const wait = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
+    const headers = { Accept: 'application/json', 'X-CSRF-TOKEN': panel.dataset.csrf };
     const showRetry = (text) => {
+        stopped = true;
         message.textContent = text;
         retry.hidden = false;
     };
-    const process = async () => {
-        if (running) return;
-        running = true;
-        retry.hidden = true;
-        message.textContent = 'Dokumen sedang diperiksa. Anda dapat meninggalkan halaman ini dan membuka hasil kembali.';
-        while (true) {
-            try {
-                const response = await fetch(panel.dataset.processUrl, {
-                    method: 'POST',
-                    credentials: 'same-origin',
-                    headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': panel.dataset.csrf },
-                });
-                if (!response.ok) throw new Error('Request failed');
-                const { status } = await response.json();
-                failures = 0;
-                if (status === 'complete' || status === 'superseded') {
-                    window.location.replace(panel.dataset.resultUrl);
-                    return;
-                }
-                if (status === 'failed') {
-                    showRetry('Evaluasi gagal diproses. Silakan coba lagi.');
-                    break;
-                }
-                await wait(3000);
-            } catch {
-                failures++;
-                if (failures >= 3) {
-                    showRetry('Koneksi terputus. Muat ulang halaman atau coba lagi.');
-                    break;
-                }
-                await wait(3000 * failures);
+    const submit = () => {
+        if (submitting) return;
+        submitting = true;
+        // The status endpoint remains available while this request does the work.
+        fetch(panel.dataset.processUrl, { method: 'POST', credentials: 'same-origin', headers })
+            .then((response) => {
+                if (!response.ok) throw new Error('Processing failed');
+                submissionFailures = 0;
+            })
+            .catch(() => {
+                submissionFailures++;
+                if (submissionFailures >= 3) showRetry('Koneksi terputus. Silakan coba lagi.');
+            })
+            .finally(() => { submitting = false; });
+    };
+    const poll = async () => {
+        if (stopped) return;
+        try {
+            const response = await fetch(panel.dataset.statusUrl, { credentials: 'same-origin', headers, cache: 'no-store' });
+            if (!response.ok) throw new Error('Status unavailable');
+            const state = await response.json();
+            failures = 0;
+            const value = Math.max(0, Math.min(100, Number(state.progress) || 0));
+            progress.value = value;
+            percent.textContent = `${value}%`;
+            message.textContent = state.stage;
+            if (state.status === 'complete') {
+                stopped = true;
+                window.location.replace(panel.dataset.resultUrl);
+                return;
+            }
+            if (state.status === 'failed') {
+                showRetry('Evaluasi gagal diproses. Silakan coba lagi.');
+                return;
+            }
+            if (state.status === 'pending' && !submitting) submit();
+        } catch {
+            failures++;
+            if (failures >= 3) {
+                showRetry('Koneksi terputus. Muat ulang halaman atau coba lagi.');
+                return;
             }
         }
-        running = false;
+        timer = setTimeout(poll, 2500);
     };
-    retry.addEventListener('click', () => { failures = 0; process(); });
-    if (panel.dataset.status !== 'failed') process();
+    retry.addEventListener('click', () => {
+        stopped = false;
+        failures = 0;
+        submissionFailures = 0;
+        retry.hidden = true;
+        submit();
+        poll();
+    });
+    if (panel.dataset.status !== 'failed') poll();
+    window.addEventListener('pagehide', () => { stopped = true; clearTimeout(timer); });
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted && panel.dataset.status !== 'failed') {
+            stopped = false;
+            poll();
+        }
+    });
 }

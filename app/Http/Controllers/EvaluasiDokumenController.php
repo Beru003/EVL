@@ -35,6 +35,14 @@ class EvaluasiDokumenController extends Controller
             ->header('Cache-Control', 'no-store');
     }
 
+    public function status(Request $request, EvaluationProcessing $processing)
+    {
+        $document = $this->currentDocument($request);
+        abort_unless($document, 404);
+
+        return response()->json($processing->status($document))->header('Cache-Control', 'no-store');
+    }
+
     public function hasil(Request $request, DocumentRiskEvaluator $evaluator): View|RedirectResponse
     {
         $document = $this->currentDocument($request);
@@ -51,6 +59,7 @@ class EvaluasiDokumenController extends Controller
                 'document' => $document,
                 'status' => $evaluation->result['processing_status'],
                 'processUrl' => route('evaluasi.proses'),
+                'statusUrl' => route('evaluasi.status'),
                 'resultUrl' => route('hasil'),
             ]);
         }

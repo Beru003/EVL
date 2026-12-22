@@ -65,6 +65,7 @@ class EvaluationHistoryTest extends TestCase
         $this->get(route('riwayat.hasil', $evaluation->id))->assertNotFound();
         $this->get(route('riwayat.berkas', $evaluation->id))->assertNotFound();
         $this->postJson(route('riwayat.proses', $evaluation->id))->assertNotFound();
+        $this->getJson(route('riwayat.status', $evaluation->id))->assertNotFound();
         $this->post(route('riwayat.ulang', $evaluation->id))->assertNotFound();
         $this->get(route('hasil'))->assertRedirect(route('unggah'));
     }

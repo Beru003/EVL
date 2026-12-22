@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Services\VerificationDelivery;
+use App\Services\CookieSessionRevocation;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -40,7 +41,7 @@ class AuthController extends Controller
         return redirect()->route('verification.notice');
     }
 
-    public function login(Request $request): RedirectResponse
+    public function login(Request $request, CookieSessionRevocation $sessions): RedirectResponse
     {
         $request->merge(['email' => Str::lower(trim((string) $request->input('email')))]);
         $data = $request->validate([
@@ -61,6 +62,8 @@ class AuthController extends Controller
 
             return redirect()->route('verification.notice');
         }
+
+        $sessions->establish($request, $request->user());
 
         return redirect()->intended(route('unggah'));
     }

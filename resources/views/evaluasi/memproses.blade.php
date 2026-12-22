@@ -6,10 +6,14 @@
 @section('konten')
 <main class="hasil-page" id="konten-utama">
     <section class="viewer" data-evaluation-process
-        data-process-url="{{ $processUrl }}" data-result-url="{{ $resultUrl }}"
+        data-process-url="{{ $processUrl }}" data-status-url="{{ $statusUrl }}" data-result-url="{{ $resultUrl }}"
         data-status="{{ $status }}" data-csrf="{{ csrf_token() }}">
         <h1>Memproses Evaluasi</h1>
         <p>{{ $document->original_name }}</p>
+        <div class="evaluation-progress">
+            <progress max="100" value="0" data-process-progress aria-label="Kemajuan evaluasi"></progress>
+            <strong data-process-percent>0%</strong>
+        </div>
         <p role="status" aria-live="polite" data-process-message>
             {{ $status === 'failed' ? 'Evaluasi gagal diproses. Silakan coba lagi.' : 'Dokumen sedang diperiksa. Halaman hasil akan diperbarui saat siap.' }}
         </p>
