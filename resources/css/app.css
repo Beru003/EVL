@@ -140,3 +140,94 @@ input[type="checkbox"] { min-width: 24px; min-height: 24px; }
 }
 .auth-form .button { background: #c92d17; color: #fff; }
 .auth-form .button:hover { background: #df3a20; }
+
+/* Keep wide content within its grid column at every viewport size. */
+.trio > *, .preview > *, .auth > *, .history > *, .hasil-workspace > *,
+.admin-shell > *, .filters > * { min-width: 0; }
+.navbar-brand, .navbar-links, .viewer-title, .admin-main, .riwayat-page main {
+    overflow-wrap: anywhere;
+}
+.table-scroll { width: 100%; overscroll-behavior-inline: contain; }
+.admin-main form input, .admin-main form textarea, .admin-main form select {
+    max-width: 100%;
+}
+
+@media (max-width: 1100px) {
+    .navbar { padding-inline: 24px; }
+    .riwayat-page { grid-template-columns: 210px minmax(0, 1fr); gap: 24px; padding-right: 24px; }
+    .riwayat-page > aside { padding-left: 24px; }
+    .riwayat-page .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .admin-shell { grid-template-columns: 200px minmax(0, 1fr); }
+    .admin-sidebar { padding-inline: 16px; }
+    .admin-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .halaman-masuk .masuk-panel { padding-inline: clamp(24px, 4vw, 48px); }
+    .masuk-identitas { padding-inline: 24px; }
+    .halaman-daftar .masuk-identitas { padding-right: 8px; }
+}
+
+@media (max-width: 900px) {
+    .preview, .hasil-workspace { grid-template-columns: minmax(0, 1fr); }
+    .preview > aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+    .preview > aside section { margin-bottom: 0; }
+    .preview > aside > .pratinjau-catatan { grid-column: 1 / -1; }
+    .admin-shell { grid-template-columns: minmax(0, 1fr); }
+    .admin-sidebar { border-right: 0; border-bottom: 1px solid var(--line); padding: 16px 24px; }
+    .admin-sidebar nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .admin-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 800px) {
+    .auth.halaman-masuk { min-height: 100dvh; gap: 16px; padding: 16px; grid-template-columns: minmax(0, 1fr); }
+    .halaman-masuk .masuk-identitas { order: 0; padding: 8px 4px; }
+    .halaman-masuk .masuk-pesan, .halaman-masuk .masuk-kredit { display: none; }
+    .halaman-masuk .masuk-panel { min-height: 0; padding: clamp(22px, 5vw, 48px); }
+    .riwayat-page { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px; min-height: auto; }
+    .riwayat-page > aside { padding: 0; }
+    .riwayat-page > aside nav { flex-direction: row; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+    .riwayat-sidebar-bawah { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
+    .riwayat-sidebar-bawah p { margin: 0; padding: 8px 12px; }
+    .riwayat-lokasi { margin-bottom: 16px; }
+    .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .trio > * { padding: 16px; }
+}
+
+@media (max-width: 640px) {
+    .navbar { padding: 10px 16px; gap: 8px; }
+    .navbar-brand img { width: 36px; height: 36px; }
+    .navbar-links { width: 100%; gap: 8px 14px; }
+    .navbar-links a:not(.navbar-button) { display: inline-flex; align-items: center; min-height: 40px; }
+    .navbar-button { min-height: 40px; padding-inline: 16px; }
+    .hero h1 { font-size: clamp(30px, 8vw, 42px); }
+    .halaman-unggah .hero { padding: 28px 0 24px; }
+    .halaman-unggah .drop { min-height: 260px; padding: 16px; gap: 12px; }
+    .trio, .preview > aside, .riwayat-page .filters { grid-template-columns: minmax(0, 1fr); }
+    .preview > aside > .pratinjau-catatan { grid-column: auto; }
+    .pratinjau-page { padding: 20px 16px; }
+    .pratinjau-stepper { gap: 8px 14px; font-size: 14px; }
+    .document-preview-stage { min-height: 180px; padding: 8px; }
+    .pdf-preview, .ppt-preview { padding: 8px; }
+    .document-preview-toolbar { gap: 8px; }
+    .document-preview-toolbar .button { padding: 8px 14px; }
+    .hasil-page .score { padding: 8px 0; gap: 14px; }
+    .hasil-page section, .riwayat-page section, .admin-main section { padding: 16px; }
+    .hasil-page .result-document { padding: 12px; }
+    .hasil-section-heading, .result-document-header { flex-wrap: wrap; }
+    .admin-sidebar { padding: 14px 16px; }
+    .admin-main { padding: 18px 16px; }
+    .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .admin-stats > * { padding: 14px; }
+    .admin-parameter-form label { min-width: 0; flex: 1 1 140px; }
+    .admin-search > div { align-items: stretch; }
+    .admin-search input { min-width: 0; flex-basis: 100%; }
+    .riwayat-page { padding: 16px; }
+    .riwayat-judul { margin-bottom: 16px; }
+    .riwayat-page td { height: auto; }
+    footer.bar { flex-wrap: wrap; gap: 6px 16px; }
+}
+
+@media (max-width: 380px) {
+    .navbar-subtitle { font-size: 11px; }
+    .admin-stats { grid-template-columns: minmax(0, 1fr); }
+    .halaman-masuk .masuk-panel { padding: 18px 14px; }
+    .masuk-panel h1 { font-size: 24px; }
+}
