@@ -13,7 +13,7 @@ Periksa konfigurasi database sebelum menjalankan perintah, terutama jika memakai
 
 - Ringkasan jumlah pengguna, evaluasi, parameter aktif, dan perubahan admin terbaru.
 - Pencarian pengguna serta pengaktifan dan penonaktifan akses akun pengguna.
-- Pengaturan bobot 1–5 dan status aktif NIK, kartu kredit, telepon, serta email.
+- Pengaturan bobot 1–5 dan status aktif NIK, kartu pembayaran (debit/kredit), telepon, serta email.
 - Perubahan parameter berlaku pada evaluasi baru. Hasil lama mempertahankan nilai tersimpan.
 - Perubahan status dan parameter dicatat dalam log admin.
 

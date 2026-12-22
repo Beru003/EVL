@@ -7,9 +7,15 @@ return [
     'score_max' => 100,
     'volume_threshold' => 20,
     'volume_increment' => 1,
+    // Ambang sementara hasil adaptasi Cann dkk. (2025), menunggu validasi EVL.
+    'semantic_similarity_threshold' => (float) env('EVL_SEMANTIC_THRESHOLD', 0.70),
+    'ai_enabled' => (bool) env('EVL_AI_ENABLED', true),
+    'embedding_model' => env('OPENAI_EMBEDDING_MODEL', 'text-embedding-3-small'),
+    'recommendation_model' => env('OPENAI_RECOMMENDATION_MODEL', 'gpt-6-luna'),
+    'semantic_max_segments' => 200,
     'types' => [
         'nik' => ['label' => 'NIK', 'impact' => 4],
-        'credit_card' => ['label' => 'Kartu kredit', 'impact' => 4],
+        'credit_card' => ['label' => 'Kartu pembayaran (debit/kredit)', 'impact' => 4],
         'phone' => ['label' => 'Nomor telepon', 'impact' => 3],
         'email' => ['label' => 'Email', 'impact' => 2],
     ],

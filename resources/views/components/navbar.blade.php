@@ -1,5 +1,5 @@
 <header class="navbar">
-    <a class="navbar-brand" href="{{ route('unggah') }}">
+    <a class="navbar-brand" href="{{ route(request()->routeIs('admin.*') ? 'admin.index' : 'unggah') }}">
         <img src="{{ asset('images/LOGO%20EVL.svg') }}" alt="" width="44" height="44">
         <span>
             EVALUASI RISIKO
@@ -8,11 +8,13 @@
     </a>
 
     <nav class="navbar-links" aria-label="Navigasi utama">
-        @unless (request()->routeIs('unggah'))
-            <a href="{{ route('unggah') }}">Unggah Dokumen</a>
-        @endunless
+        @unless (request()->routeIs('admin.*'))
+            @unless (request()->routeIs('unggah'))
+                <a href="{{ route('unggah') }}">Unggah Dokumen</a>
+            @endunless
 
-        <a href="{{ route('riwayat') }}">Riwayat Evaluasi</a>
+            <a href="{{ route('riwayat') }}">Riwayat Evaluasi</a>
+        @endunless
         @can('access-admin')
             <a href="{{ route('admin.index') }}">Dashboard Admin</a>
         @endcan

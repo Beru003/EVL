@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\DocumentEvaluation;
 use App\Models\UploadedDocument;
 use App\Services\DocumentRiskEvaluator;
+use App\Services\AiDocumentEvaluation;
 use App\Services\DocumentTextExtractor;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -15,7 +16,7 @@ use Throwable;
 
 class EvaluasiDokumenController extends Controller
 {
-    public function simpan(Request $request, DocumentTextExtractor $extractor, DocumentRiskEvaluator $evaluator): RedirectResponse
+    public function simpan(Request $request, DocumentTextExtractor $extractor, DocumentRiskEvaluator $evaluator, AiDocumentEvaluation $ai): RedirectResponse
     {
         $document = $this->currentDocument($request);
         abort_unless($document, 404);
@@ -30,6 +31,7 @@ class EvaluasiDokumenController extends Controller
             }
             $pages = $extractor->extract($bytes, $document->extension);
             $result = $evaluator->evaluate($pages, (int) $validated['likelihood']);
+            $result = $ai->enrich($result, $pages);
             DocumentEvaluation::updateOrCreate(
                 ['uploaded_file_id' => $document->id],
                 ['result' => $result],

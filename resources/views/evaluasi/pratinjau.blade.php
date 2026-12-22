@@ -112,6 +112,9 @@
                             <option value="{{ $value }}" @selected(old('likelihood') == $value)>{{ $value }} — {{ $label }}</option>
                         @endforeach
                     </select>
+                    @if (config('evaluasi.ai_enabled') && config('services.openai.key'))
+                        <p class="pratinjau-catatan">Analisis semantik mengirim potongan teks ke OpenAI setelah NIK, email, telepon, dan nomor kartu debit/kredit yang terdeteksi disamarkan. Informasi sensitif lain mungkin masih terdapat dalam teks.</p>
+                    @endif
                     @foreach ($errors->all() as $error)
                         <p role="alert" class="hasil-catatan">{{ $error }}</p>
                     @endforeach

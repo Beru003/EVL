@@ -28,7 +28,14 @@
                     <p>Rencana akses {{ $result['likelihood'] }} — {{ $result['access_label'] }}</p>
                 </div>
             </div>
-            <p>Skor tertinggi dari seluruh jenis temuan. Skor dasar {{ $result['raw_score'] }}/{{ $result['raw_max'] }} dikonversi ke skala {{ $result['score_max'] }}.</p>
+            @if (isset($result['semantic_score']))
+                <p>Skor regex {{ $result['regex_score'] }} + skor semantik {{ $result['semantic_score'] }}, dibatasi maksimum {{ $result['score_max'] }}.</p>
+            @else
+                <p>Skor tertinggi jenis regex. Skor dasar {{ $result['raw_score'] }}/{{ $result['raw_max'] }} dikonversi ke skala {{ $result['score_max'] }}.</p>
+            @endif
+            @if (($result['ai_status'] ?? null) === 'analysis_unavailable')
+                <p role="alert" class="hasil-catatan">Analisis semantik belum selesai. Skor ini hanya mencakup regex dan belum lengkap.</p>
+            @endif
             <p class="hasil-catatan">Aturan prototipe untuk demonstrasi. Bobot dan ambang masih memerlukan validasi.</p>
         </section>
         <div>
@@ -55,6 +62,17 @@
                     <p>Belum ditemukan pola yang cocok dengan aturan regex. Pemeriksaan manual tetap diperlukan.</p>
                 @endif
             </section>
+            @if (isset($result['semantic_findings']))
+                <section>
+                    <h2>Temuan Semantik</h2>
+                    <p>Ambang cosine {{ number_format($result['semantic_threshold'], 2, ',', '.') }}. Kemiripan menunjukkan konteks yang perlu ditinjau.</p>
+                    @forelse ($result['semantic_findings'] as $finding)
+                        <p>{{ $finding['label'] }} · Kemiripan {{ number_format($finding['similarity'], 4, ',', '.') }} · Halaman {{ implode(', ', $finding['pages']) }} · Skor {{ $finding['score'] }}</p>
+                    @empty
+                        <p>Tidak ada referensi yang mencapai ambang.</p>
+                    @endforelse
+                </section>
+            @endif
             @if (count($result['preview']))
                 <section>
                     <h2>Teks Tersorot</h2>
@@ -74,7 +92,16 @@
                 </section>
             @endif
             <section>
-                <h2>Rekomendasi Awal</h2>
+                <h2>Rekomendasi Evaluasi</h2>
+                @if (isset($result['ai_recommendation']))
+                    <p>{{ $result['ai_recommendation']['summary'] }}</p>
+                    <ul class="hasil-rekomendasi">
+                        @foreach ($result['ai_recommendation']['recommendations'] as $recommendation)
+                            <li>{{ $recommendation }}</li>
+                        @endforeach
+                    </ul>
+                    <p class="hasil-catatan">Rekomendasi AI perlu ditinjau sebelum dokumen dibagikan.</p>
+                @else
                 <ul class="hasil-rekomendasi">
                     @forelse ($result['findings'] as $finding)
                         <li>Tinjau {{ $finding['label'] }} pada halaman atau salindia {{ implode(', ', $finding['pages']) }}. Samarkan atau hapus jika tidak diperlukan oleh penerima.</li>
@@ -82,7 +109,12 @@
                         <li>Tinjau dokumen secara manual sebelum dibagikan.</li>
                     @endforelse
                 </ul>
-                <p class="hasil-catatan">Rekomendasi ini berbasis aturan. Integrasi OpenAI belum diaktifkan.</p>
+                <p class="hasil-catatan">Rekomendasi berbasis aturan.
+                    @if (($result['ai_status'] ?? null) === 'recommendation_unavailable')
+                        Rekomendasi AI belum tersedia.
+                    @endif
+                </p>
+                @endif
             </section>
         </div>
     </div>

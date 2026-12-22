@@ -4,7 +4,7 @@
 
 Nilai prototipe berada di `config/evaluasi.php`.
 
-- `types` mengatur dampak dasar NIK 4, kartu kredit 4, telepon 3, email 2.
+- `types` mengatur dampak dasar NIK 4, kartu pembayaran (debit/kredit) 4, telepon 3, email 2.
 - `volume_threshold` bernilai 20 data unik per jenis.
 - `volume_increment` menambah 1 poin ketika ambang tercapai.
 - `impact_max` membatasi dampak hingga 5.
@@ -16,7 +16,7 @@ Setelah mengubah konfigurasi, jalankan `php artisan config:clear`. Bobot dan amb
 
 ## Perhitungan
 
-Regex mendeteksi NIK, email, nomor seluler Indonesia, dan kandidat kartu kredit yang lolos pemeriksaan Luhn. Temuan dapat memerlukan pemeriksaan manual.
+Regex mendeteksi NIK, email, nomor seluler Indonesia, dan kandidat kartu pembayaran debit/kredit yang lolos pemeriksaan Luhn. Jenis debit atau kredit tidak dapat dipastikan dari nomor saja. Temuan dapat memerlukan pemeriksaan manual.
 
 Setiap nilai unik dihitung sekali per jenis. Dampak naik saat jumlah mencapai ambang, hingga batas `impact_max`. Skor dasar tiap jenis adalah dampak dikali nilai rencana akses. Skor dokumen menggunakan nilai tertinggi.
 

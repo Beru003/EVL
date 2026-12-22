@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\RiwayatEvaluasiController;
+use App\Http\Controllers\SemanticReferenceController;
 use App\Http\Controllers\UnggahDokumenController;
 use Illuminate\Support\Facades\Route;
 
@@ -12,7 +13,7 @@ Route::view('/', 'evaluasi.unggah')->name('unggah');
 Route::post('/unggah', [UnggahDokumenController::class, 'simpan'])->name('unggah.simpan');
 Route::get('/unggah/berkas', [UnggahDokumenController::class, 'berkas'])->name('unggah.berkas');
 Route::get('/pratinjau', [UnggahDokumenController::class, 'pratinjau'])->name('pratinjau');
-Route::post('/evaluasi', [EvaluasiDokumenController::class, 'simpan'])->name('evaluasi.simpan');
+Route::post('/evaluasi', [EvaluasiDokumenController::class, 'simpan'])->middleware('throttle:10,1')->name('evaluasi.simpan');
 Route::get('/hasil', [EvaluasiDokumenController::class, 'hasil'])->name('hasil');
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/riwayat', [RiwayatEvaluasiController::class, 'index'])->name('riwayat');
@@ -25,6 +26,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified', 'can:acc
     Route::patch('/pengguna/{user}', [AdminController::class, 'updateUser'])->whereNumber('user')->name('users.update');
     Route::get('/parameter', [AdminController::class, 'parameters'])->name('parameters');
     Route::patch('/parameter/{parameter}', [AdminController::class, 'updateParameter'])->name('parameters.update');
+    Route::get('/referensi', [SemanticReferenceController::class, 'index'])->name('references');
+    Route::post('/referensi', [SemanticReferenceController::class, 'store'])->name('references.store');
+    Route::patch('/referensi/{reference}', [SemanticReferenceController::class, 'update'])
+        ->whereNumber('reference')->name('references.update');
 });
 Route::middleware('guest')->group(function () {
     Route::view('/masuk', 'autentikasi.masuk')->name('masuk');

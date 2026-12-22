@@ -36,6 +36,15 @@ class DocumentRiskEvaluatorTest extends TestCase
         $this->assertStringNotContainsString('4111111111111111', json_encode($matches));
     }
 
+    public function test_debit_and_credit_card_numbers_share_one_category(): void
+    {
+        $matches = (new SensitiveDataDetector)->detect(
+            'Debit Visa 4111 1111 1111 1111; kredit Amex 3782 822463 10005.'
+        );
+        $this->assertSame(['credit_card', 'credit_card'], array_column($matches, 'type'));
+        $this->assertStringNotContainsString('378282246310005', json_encode($matches));
+    }
+
     public function test_unique_counts_and_highest_score_follow_prototype_rules(): void
     {
         $evaluator = app(DocumentRiskEvaluator::class);

@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\AdminActivityLog;
 use App\Models\RiskParameter;
+use App\Models\SemanticReference;
 use App\Models\User;
 use App\Services\DocumentRiskEvaluator;
 use Illuminate\Support\Facades\Artisan;
@@ -34,6 +35,35 @@ class AdminDashboardTest extends TestCase
         $user->forceFill(['role' => $role, 'email_verified_at' => now()])->save();
 
         return $user->refresh();
+    }
+
+    public function test_admin_can_manage_semantic_references(): void
+    {
+        $user = $this->account('user@example.com');
+        $admin = $this->account('admin@example.com', 'admin');
+        $this->actingAs($user)->get(route('admin.references'))->assertForbidden();
+        $this->actingAs($admin)->get(route('admin.references'))->assertOk()->assertSee('Referensi Semantik');
+        $this->post(route('admin.references.store'), [
+            'risk_code' => 'nik', 'text' => 'Contoh identitas penduduk sintetis', 'is_active' => 1,
+        ])->assertSessionHas('status');
+        $reference = SemanticReference::where('text', 'Contoh identitas penduduk sintetis')->firstOrFail();
+        $reference->update(['embedding' => [0.1, 0.2], 'embedding_model' => 'test']);
+        $this->patch(route('admin.references.update', $reference), [
+            'risk_code' => 'nik', 'text' => 'Contoh yang diubah', 'is_active' => 0,
+        ])->assertSessionHas('status');
+        $reference->refresh();
+        $this->assertFalse($reference->is_active);
+        $this->assertNull($reference->embedding);
+        $this->assertNull($reference->embedding_model);
+    }
+
+    public function test_admin_navigation_hides_document_links(): void
+    {
+        $admin = $this->account('admin@example.com', 'admin');
+        $this->actingAs($admin)->get(route('admin.index'))->assertOk()
+            ->assertDontSee('href="'.route('unggah').'"', false)
+            ->assertDontSee('href="'.route('riwayat').'"', false);
+        $this->get(route('riwayat'))->assertOk()->assertSee('Unggah Dokumen');
     }
 
     public function test_only_verified_active_admins_can_access_admin_routes(): void
