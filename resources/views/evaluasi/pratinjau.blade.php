@@ -70,7 +70,7 @@
                         'Nama berkas' => $upload['original_name'],
                         'Format' => strtoupper($upload['extension']),
                         'Ukuran' => number_format($upload['size'] / 1024 / 1024, 2, ',', '.').' MB',
-                        'Diunggah' => date('d/m/Y H:i', strtotime($upload['uploaded_at'])),
+                        'Diunggah' => \Illuminate\Support\Carbon::parse($upload['uploaded_at'], 'UTC')->setTimezone(config('evaluasi.display_timezone'))->format('d/m/Y H:i'),
                     ] as $label => $nilai)
                         <div>
                             <dt>

@@ -30,7 +30,8 @@ class RiwayatEvaluasiController extends Controller
             return [
                 'id' => $evaluation->id,
                 'name' => $evaluation->document_name,
-                'uploaded_at' => \Illuminate\Support\Carbon::parse($evaluation->document_uploaded_at),
+                'uploaded_at' => \Illuminate\Support\Carbon::parse($evaluation->document_uploaded_at, 'UTC')
+                    ->setTimezone(config('evaluasi.display_timezone')),
                 'score' => $result['score'] ?? null,
                 'category' => isset($result['processing_status'])
                     ? ($result['processing_status'] === 'failed' ? 'Gagal diproses' : 'Sedang diproses')

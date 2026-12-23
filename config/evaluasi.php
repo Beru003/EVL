@@ -2,6 +2,7 @@
 
 // Nilai prototipe EVL. Ubah di sini setelah validasi bersama pembimbing.
 return [
+    'display_timezone' => env('EVL_DISPLAY_TIMEZONE', 'Asia/Jakarta'),
     'soffice_binary' => env('SOFFICE_BINARY', 'soffice'),
     'impact_max' => 5,
     'score_max' => 100,

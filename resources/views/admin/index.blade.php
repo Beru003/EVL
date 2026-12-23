@@ -16,7 +16,7 @@
         @forelse ($logs as $log)
             <div class="admin-log">
                 <span>{{ str_replace('_', ' ', $log->action) }} · {{ $log->subject }}</span>
-                <time>{{ $log->created_at->format('d/m/Y H:i') }}</time>
+                <time>{{ $log->created_at->copy()->setTimezone(config('evaluasi.display_timezone'))->format('d/m/Y H:i') }}</time>
             </div>
         @empty
             <p>Belum ada perubahan oleh admin.</p>

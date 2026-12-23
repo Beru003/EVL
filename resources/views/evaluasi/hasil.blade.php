@@ -13,7 +13,7 @@
                 <a href="{{ route('pratinjau') }}">← Kembali ke Pratinjau</a>
             @endif
             <h1>Hasil Evaluasi</h1>
-            <p>{{ $document->original_name }} · {{ $evaluatedAt->format('d/m/Y H:i') }}</p>
+            <p>{{ $document->original_name }} · {{ $evaluatedAt->copy()->setTimezone(config('evaluasi.display_timezone'))->format('d/m/Y H:i') }}</p>
         </div>
         @if ($fromHistory ?? false)
             <form method="POST" action="{{ route('riwayat.ulang', request()->route('evaluation')) }}">

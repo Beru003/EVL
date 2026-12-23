@@ -81,6 +81,22 @@ class EvaluationHistoryTest extends TestCase
             ->assertSee('Belum ada evaluasi tersimpan untuk akun ini.');
     }
 
+    public function test_history_displays_upload_time_in_configured_timezone(): void
+    {
+        config(['evaluasi.display_timezone' => 'Asia/Jakarta']);
+        $user = User::create(['name' => 'Demo', 'email' => 'time@example.com', 'password' => 'password123']);
+        $user->forceFill(['email_verified_at' => now()])->save();
+        $document = UploadedDocument::create([
+            'user_id' => $user->id, 'session_token' => '00000000-0000-4000-8000-000000000003',
+            'original_name' => 'demo.pptx', 'path' => 'uploads/demo.pptx',
+            'extension' => 'pptx', 'mime_type' => 'application/octet-stream', 'size' => 100,
+        ]);
+        DB::table('uploaded_files')->where('id', $document->id)->update(['created_at' => '2026-12-23 07:40:00']);
+        DocumentEvaluation::create(['uploaded_file_id' => $document->id, 'result' => ['processing_status' => 'pending']]);
+
+        $this->actingAs($user->refresh())->get(route('riwayat'))->assertOk()->assertSee('23/12/2026 14:40');
+    }
+
     public function test_guests_cannot_open_history(): void
     {
         $this->get(route('riwayat'))->assertRedirect(route('masuk'));
