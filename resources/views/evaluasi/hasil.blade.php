@@ -52,7 +52,7 @@
                 <p>Skor berdasarkan data sensitif yang ditemukan dan rencana akses dokumen.</p>
             @endif
             @if (($result['ai_status'] ?? null) === 'analysis_unavailable')
-                <p role="alert" class="hasil-catatan">Pemeriksaan kemiripan isi belum selesai. Skor ini mencakup data sensitif yang terdeteksi langsung.</p>
+                <p role="alert" class="hasil-catatan"><strong>Analisis AI belum tersedia.</strong> Deteksi data sensitif dan skor dasar tetap ditampilkan. Rekomendasi berikut dibuat berdasarkan aturan sistem.</p>
             @endif
             <p class="hasil-catatan">Skor membantu menentukan bagian yang perlu ditinjau sebelum dokumen dibagikan.</p>
         </section>

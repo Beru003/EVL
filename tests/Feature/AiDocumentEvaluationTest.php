@@ -81,5 +81,12 @@ class AiDocumentEvaluationTest extends TestCase
         $this->assertSame('analysis_unavailable', $result['ai_status']);
         $this->assertSame($base['score'], $result['score']);
         $this->assertArrayNotHasKey('semantic_score', $result);
+
+        $this->withoutVite();
+        $document = new \App\Models\UploadedDocument(['original_name' => 'uji.pdf', 'extension' => 'pdf']);
+        $evaluatedAt = now();
+        $html = view('evaluasi.hasil', compact('document', 'result', 'evaluatedAt'))->render();
+        $this->assertStringContainsString('Analisis AI belum tersedia.', $html);
+        $this->assertStringContainsString('Rekomendasi berikut dibuat berdasarkan aturan sistem.', $html);
     }
 }
