@@ -10,6 +10,10 @@ Nilai bawaan menggunakan `text-embedding-3-small`, `gpt-6-luna`, dan ambang `EVL
 
 Jalankan `php artisan migrate --force` pada koneksi database tujuan yang sudah dipastikan benar. Untuk Supabase SQL Editor, gunakan `docs/supabase-semantic-references.sql` sebagai alternatif setelah migrasi admin tersedia. Skrip tersebut mengaktifkan RLS dan mencatat migrasi. Terapkan migrasi sebelum menguji evaluasi pada deployment baru.
 
+Migrasi `2026_12_23_000000_expand_semantic_references` menambah contoh sintetis hingga 100 referensi, dengan target 25 per jenis. Data yang sudah ada dipertahankan. Untuk Supabase SQL Editor, jalankan juga `docs/supabase-semantic-references-expand.sql` setelah tabel tersedia. Skrip dapat dijalankan ulang. Daftar sumber berada di `database/data/semantic_references.php`. Setelah mengubah daftar, perbarui skrip SQL dengan `php scripts/generate-semantic-reference-sql.php`.
+
+Batas 100 berlaku untuk penambahan oleh migrasi dan skrip ini. Referensi yang sudah ada tetap dipertahankan, termasuk jika jumlahnya telah melebihi batas. Admin masih dapat mengelola referensi melalui dashboard. Embedding dibuat saat referensi digunakan dalam evaluasi.
+
 ## Alur evaluasi
 
 1. Regex mendeteksi data terstruktur. Nilai yang terdeteksi disamarkan sebelum teks dikirim untuk embedding.
